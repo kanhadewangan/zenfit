@@ -2,11 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
 <meta name="description" content="ZenFit - Your complete fitness companion">
 <title>ZenFit - Fitness Reimagined</title>
-<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlplbkZpdCIsCiAgInNob3J0X25hbWUiOiAiWmVuRml0IiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwYTBlMWEiLAogICJ0aGVtZV9jb2xvciI6ICIjMGEwZTFhIiwKICAiaWNvbnMiOiBbXQp9">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZenFit">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&display=swap');
 
@@ -1314,6 +1321,92 @@ body {
   cursor: pointer;
   color: var(--text);
 }
+
+/* ===== ADDED: v2 features ===== */
+.meal-item-right { display: flex; align-items: center; gap: 10px; }
+.meal-item-del {
+  background: none; border: none; color: var(--text-mute); font-size: 18px;
+  cursor: pointer; padding: 0 4px; line-height: 1;
+}
+.meal-item-del:hover { color: var(--danger); }
+.measurement { cursor: pointer; transition: border-color 0.2s; }
+.measurement:hover { border-color: var(--accent); }
+.quick-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.quick-btn {
+  flex: 1; min-width: 70px; padding: 10px; border-radius: 10px; cursor: pointer;
+  background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);
+  font-family: inherit; font-weight: 600; font-size: 13px;
+}
+.quick-btn:hover, .quick-btn.active { border-color: var(--accent); color: var(--accent); }
+.field-label {
+  margin: 4px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-dim); font-weight: 700;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.switch-row:last-of-type { border-bottom: none; }
+.switch-row-text { font-size: 14px; font-weight: 600; }
+.switch-row-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+.switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span {
+  position: absolute; inset: 0; background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 100px; cursor: pointer; transition: 0.2s;
+}
+.switch span::before {
+  content: ''; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+  background: var(--text-dim); border-radius: 50%; transition: 0.2s;
+}
+.switch input:checked + span { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + span::before { transform: translateX(20px); background: #0a0e1a; }
+.small-input {
+  width: 100%; padding: 10px 12px; background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text); font-family: inherit; font-size: 14px;
+}
+.history-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 20px; margin-bottom: 20px;
+}
+.history-bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin-top: 12px; }
+.history-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.history-bar { width: 100%; background: var(--accent); border-radius: 6px 6px 2px 2px; min-height: 3px; transition: height 0.4s; }
+.history-bar.today { background: var(--blue); }
+.history-day { font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+.history-tabs { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.history-tab {
+  padding: 6px 12px; border-radius: 100px; font-size: 12px; cursor: pointer;
+  background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-dim); font-family: inherit;
+}
+.history-tab.active { background: var(--accent); color: #0a0e1a; border-color: var(--accent); font-weight: 700; }
+.history-summary { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; color: var(--text-dim); }
+.install-banner {
+  display: none; align-items: center; gap: 12px; background: var(--bg-card);
+  border: 1px solid var(--accent); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+}
+.install-banner.visible { display: flex; }
+.install-banner-text { flex: 1; font-size: 13px; }
+.install-banner-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
+.install-banner button {
+  background: var(--accent); color: #0a0e1a; border: none; border-radius: 10px;
+  padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.install-banner .ib-close { background: none; color: var(--text-dim); padding: 4px 6px; font-size: 18px; }
+.timer-phase { text-align: center; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; color: var(--accent); margin-bottom: 4px; min-height: 18px; }
+.timer-phase.rest { color: var(--blue); }
+.timer-round { text-align: center; color: var(--text-dim); font-size: 12px; margin-bottom: 8px; }
+.offline-pill {
+  position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); z-index: 150;
+  background: var(--warning); color: #0a0e1a; font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 100px; display: none;
+}
+.offline-pill.visible { display: block; }
+.achievement.just-unlocked { animation: pop 0.6s ease; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
 </style>
 </head>
 <body>
@@ -1427,13 +1520,19 @@ body {
       <div class="username" id="displayName">Friend</div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleLang()" title="Language">🌐</button>
-      <button class="icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+      <button class="icon-btn" onclick="toggleLang()" title="Language" aria-label="Change language">🌐</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="Theme" id="themeBtn" aria-label="Toggle theme">🌙</button>
     </div>
   </div>
 
   <!-- HOME PAGE -->
   <div class="page active" id="page-home">
+    <div class="install-banner" id="installBanner">
+      <div style="font-size: 28px;">📲</div>
+      <div class="install-banner-text"><strong data-i18n="installTitle">Install ZenFit</strong><span data-i18n="installSub">Add to home screen, works offline</span></div>
+      <button onclick="installApp()" data-i18n="install">Install</button>
+      <button class="ib-close" onclick="dismissInstall()" aria-label="Close">×</button>
+    </div>
     <div class="hero-card" onclick="openModal('stepsModal')">
       <div class="hero-label" data-i18n="stepsToday">Steps Today</div>
       <div class="hero-value" id="stepsCount">0</div>
@@ -1449,11 +1548,11 @@ body {
       <div class="stat-card" onclick="openModal('waterModal')">
         <div class="stat-icon" style="background: rgba(79,172,254,0.15); color: var(--blue)">💧</div>
         <div class="stat-label" data-i18n="water">Water</div>
-        <div class="stat-value"><span id="waterCount">0</span><span class="stat-unit">/ 8</span></div>
+        <div class="stat-value"><span id="waterCount">0</span><span class="stat-unit">/ <span id="waterGoalLbl">8</span></span></div>
         <div class="stat-bar"><div class="stat-bar-fill" id="waterBar" style="background: var(--blue); width: 0%"></div></div>
       </div>
 
-      <div class="stat-card" onclick="openModal('caloriesModal')">
+      <div class="stat-card" onclick="openMealAdd()">
         <div class="stat-icon" style="background: rgba(255,71,87,0.15); color: var(--danger)">🔥</div>
         <div class="stat-label" data-i18n="calories">Calories</div>
         <div class="stat-value"><span id="caloriesCount">0</span><span class="stat-unit">kcal</span></div>
@@ -1464,7 +1563,7 @@ body {
         <div class="stat-icon" style="background: rgba(167,139,250,0.15); color: var(--purple)">⚖️</div>
         <div class="stat-label" data-i18n="weight">Weight</div>
         <div class="stat-value"><span id="weightDisplay">0</span><span class="stat-unit">kg</span></div>
-        <div class="stat-bar"><div class="stat-bar-fill" style="background: var(--purple); width: 60%"></div></div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="weightBar" style="background: var(--purple); width: 0%"></div></div>
       </div>
 
       <div class="stat-card" onclick="openModal('sleepModal')">
@@ -1480,6 +1579,10 @@ body {
       <div class="streak-info">
         <div class="streak-number"><span id="streakDays">0</span> <span data-i18n="days">days</span></div>
         <div class="streak-label" data-i18n="streakLabel">Keep the streak alive!</div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--danger);"><span id="burnedToday">0</span></div>
+        <div style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;" data-i18n="burnedToday">burned today</div>
       </div>
     </div>
 
@@ -1568,23 +1671,30 @@ body {
       <svg class="chart-svg" id="weightChart" viewBox="0 0 320 140"></svg>
     </div>
 
+    <div class="history-card">
+      <div class="chart-title" data-i18n="last7">Last 7 Days</div>
+      <div class="history-tabs" id="historyTabs"></div>
+      <div class="history-bars" id="historyBars"></div>
+      <div class="history-summary"><span id="historyAvg"></span><span id="historyBest"></span></div>
+    </div>
+
     <div class="section-title" style="margin-top: 0;" data-i18n="measurements">Measurements</div>
     <div class="measurements">
-      <div class="measurement">
+      <div class="measurement" onclick="openMeasure('chest')">
         <div class="measurement-label" data-i18n="chest">Chest</div>
-        <div class="measurement-value">- <span class="measurement-unit">cm</span></div>
+        <div class="measurement-value"><span id="m_chest">-</span> <span class="measurement-unit">cm</span></div>
       </div>
-      <div class="measurement">
+      <div class="measurement" onclick="openMeasure('waist')">
         <div class="measurement-label" data-i18n="waist">Waist</div>
-        <div class="measurement-value">- <span class="measurement-unit">cm</span></div>
+        <div class="measurement-value"><span id="m_waist">-</span> <span class="measurement-unit">cm</span></div>
       </div>
-      <div class="measurement">
+      <div class="measurement" onclick="openMeasure('arms')">
         <div class="measurement-label" data-i18n="arms">Arms</div>
-        <div class="measurement-value">- <span class="measurement-unit">cm</span></div>
+        <div class="measurement-value"><span id="m_arms">-</span> <span class="measurement-unit">cm</span></div>
       </div>
-      <div class="measurement">
+      <div class="measurement" onclick="openMeasure('thighs')">
         <div class="measurement-label" data-i18n="thighs">Thighs</div>
-        <div class="measurement-value">- <span class="measurement-unit">cm</span></div>
+        <div class="measurement-value"><span id="m_thighs">-</span> <span class="measurement-unit">cm</span></div>
       </div>
     </div>
 
@@ -1657,6 +1767,16 @@ body {
     </div>
 
     <div class="menu-list">
+      <div class="menu-item" onclick="openProfileEdit()">
+        <div class="menu-item-icon">✏️</div>
+        <div class="menu-item-text" data-i18n="editProfile">Edit Profile</div>
+        <div class="menu-item-arrow">›</div>
+      </div>
+      <div class="menu-item" onclick="openGoals()">
+        <div class="menu-item-icon">🎯</div>
+        <div class="menu-item-text" data-i18n="dailyGoals">Daily Goals</div>
+        <div class="menu-item-arrow">›</div>
+      </div>
       <div class="menu-item" onclick="switchPageDirect('progress')">
         <div class="menu-item-icon">📊</div>
         <div class="menu-item-text" data-i18n="navProgress">Progress</div>
@@ -1667,7 +1787,7 @@ body {
         <div class="menu-item-text" data-i18n="hiitTimer">HIIT Timer</div>
         <div class="menu-item-arrow">›</div>
       </div>
-      <div class="menu-item" onclick="openModal('reminderModal')">
+      <div class="menu-item" onclick="openReminders()">
         <div class="menu-item-icon">🔔</div>
         <div class="menu-item-text" data-i18n="reminders">Reminders</div>
         <div class="menu-item-arrow">›</div>
@@ -1675,6 +1795,16 @@ body {
       <div class="menu-item" onclick="exportData()">
         <div class="menu-item-icon">📥</div>
         <div class="menu-item-text" data-i18n="exportData">Export Data</div>
+        <div class="menu-item-arrow">›</div>
+      </div>
+      <div class="menu-item" onclick="document.getElementById('importFile').click()">
+        <div class="menu-item-icon">📤</div>
+        <div class="menu-item-text" data-i18n="importData">Import Data</div>
+        <div class="menu-item-arrow">›</div>
+      </div>
+      <div class="menu-item" id="installMenuItem" style="display: none;" onclick="installApp()">
+        <div class="menu-item-icon">📲</div>
+        <div class="menu-item-text" data-i18n="installTitle">Install ZenFit</div>
         <div class="menu-item-arrow">›</div>
       </div>
       <div class="menu-item" onclick="resetApp()">
@@ -1685,8 +1815,9 @@ body {
     </div>
 
     <div style="text-align: center; color: var(--text-mute); font-size: 12px; padding: 20px 0;">
-      ZenFit v1.0 • Made with ❤️
+      ZenFit v2.0 • Made with ❤️
     </div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display: none;" onchange="importData(event)">
   </div>
 
   <!-- BOTTOM NAV -->
@@ -1719,8 +1850,15 @@ body {
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('stepsModal')">×</button>
     <div class="modal-title" data-i18n="addSteps">Add Steps</div>
-    <input type="number" class="input" id="stepsInput" placeholder="Number of steps">
+    <div class="quick-row">
+      <button class="quick-btn" onclick="quickSteps(500)">+500</button>
+      <button class="quick-btn" onclick="quickSteps(1000)">+1000</button>
+      <button class="quick-btn" onclick="quickSteps(2000)">+2000</button>
+      <button class="quick-btn" onclick="quickSteps(5000)">+5000</button>
+    </div>
+    <input type="number" class="input" id="stepsInput" inputmode="numeric" min="1" placeholder="Number of steps">
     <button class="btn-primary" onclick="addSteps()" data-i18n="add">Add</button>
+    <button class="btn-primary" style="background: var(--bg-elevated); color: var(--text); margin-top: 8px;" onclick="setSteps()" data-i18n="setTotal">Set as today's total</button>
   </div>
 </div>
 
@@ -1730,6 +1868,10 @@ body {
     <div class="modal-title" data-i18n="waterIntake">Water Intake</div>
     <div class="water-glasses" id="waterGlasses"></div>
     <p style="text-align: center; color: var(--text-dim); font-size: 13px;" data-i18n="tapGlass">Tap a glass to mark as filled</p>
+    <div class="quick-row" style="margin-top: 16px;">
+      <button class="quick-btn" onclick="changeWater(-1)">− 1</button>
+      <button class="quick-btn" onclick="changeWater(1)">+ 1 🥛</button>
+    </div>
   </div>
 </div>
 
@@ -1737,7 +1879,21 @@ body {
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('caloriesModal')">×</button>
     <div class="modal-title" data-i18n="addFood">Add Food</div>
+    <div class="quick-row" id="mealPicker"></div>
     <input type="text" class="input" id="foodSearch" placeholder="Search food..." oninput="filterFoods()">
+    <details style="margin-bottom: 12px;">
+      <summary style="cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; padding: 6px 0;" data-i18n="customFood">+ Add custom food</summary>
+      <div style="margin-top: 10px;">
+        <input type="text" class="input" id="cfName" placeholder="Food name">
+        <div class="grid-4" style="margin-bottom: 12px;">
+          <input type="number" class="small-input" id="cfCal" placeholder="kcal" min="0">
+          <input type="number" class="small-input" id="cfP" placeholder="P (g)" min="0">
+          <input type="number" class="small-input" id="cfC" placeholder="C (g)" min="0">
+          <input type="number" class="small-input" id="cfF" placeholder="F (g)" min="0">
+        </div>
+        <button class="btn-primary" onclick="addCustomFood()" data-i18n="add">Add</button>
+      </div>
+    </details>
     <div class="food-list" id="foodList"></div>
   </div>
 </div>
@@ -1746,7 +1902,7 @@ body {
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('weightModal')">×</button>
     <div class="modal-title" data-i18n="logWeight">Log Weight</div>
-    <input type="number" step="0.1" class="input" id="weightInput" placeholder="Weight (kg)">
+    <input type="number" step="0.1" min="20" max="300" inputmode="decimal" class="input" id="weightInput" placeholder="Weight (kg)">
     <button class="btn-primary" onclick="logWeight()" data-i18n="save">Save</button>
   </div>
 </div>
@@ -1755,7 +1911,7 @@ body {
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('sleepModal')">×</button>
     <div class="modal-title" data-i18n="logSleep">Log Sleep</div>
-    <input type="number" step="0.5" class="input" id="sleepInput" placeholder="Hours slept">
+    <input type="number" step="0.5" min="0" max="24" inputmode="decimal" class="input" id="sleepInput" placeholder="Hours slept">
     <button class="btn-primary" onclick="logSleep()" data-i18n="save">Save</button>
   </div>
 </div>
@@ -1764,6 +1920,13 @@ body {
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('timerModal')">×</button>
     <div class="modal-title" data-i18n="hiitTimer">HIIT Timer</div>
+    <div class="grid-3" style="margin-bottom: 12px;">
+      <div><div class="field-label" data-i18n="workSec">Work (s)</div><input type="number" class="small-input" id="hiitWork" value="30" min="5" max="600" onchange="resetTimer()"></div>
+      <div><div class="field-label" data-i18n="restSec">Rest (s)</div><input type="number" class="small-input" id="hiitRest" value="15" min="0" max="600" onchange="resetTimer()"></div>
+      <div><div class="field-label" data-i18n="rounds">Rounds</div><input type="number" class="small-input" id="hiitRounds" value="8" min="1" max="50" onchange="resetTimer()"></div>
+    </div>
+    <div class="timer-phase" id="timerPhase"></div>
+    <div class="timer-round" id="timerRound"></div>
     <div class="timer-display">
       <div class="timer-circle">
         <svg viewBox="0 0 240 240">
@@ -1784,9 +1947,29 @@ body {
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('reminderModal')">×</button>
     <div class="modal-title" data-i18n="reminders">Reminders</div>
-    <p style="color: var(--text-dim); font-size: 14px; padding: 20px 0; text-align: center;" data-i18n="reminderNote">
-      Reminders will be added in the next update with notification permissions.
-    </p>
+    <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 8px;" data-i18n="reminderNote">Get notified to drink water and work out. Reminders fire while ZenFit is open (or running in the background).</p>
+    <div class="switch-row">
+      <div><div class="switch-row-text">💧 <span data-i18n="waterReminder">Water reminder</span></div><div class="switch-row-sub" data-i18n="everyHours">Every N hours (8am–10pm)</div></div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <input type="number" class="small-input" id="remWaterEvery" min="1" max="6" value="2" style="width: 56px;">
+        <label class="switch"><input type="checkbox" id="remWater"><span></span></label>
+      </div>
+    </div>
+    <div class="switch-row">
+      <div><div class="switch-row-text">💪 <span data-i18n="workoutReminder">Workout reminder</span></div><div class="switch-row-sub" data-i18n="dailyAt">Daily at</div></div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <input type="time" class="small-input" id="remWorkoutTime" value="18:00" style="width: 125px;">
+        <label class="switch"><input type="checkbox" id="remWorkout"><span></span></label>
+      </div>
+    </div>
+    <div class="switch-row">
+      <div><div class="switch-row-text">😴 <span data-i18n="sleepReminder">Sleep log reminder</span></div><div class="switch-row-sub" data-i18n="dailyAt">Daily at</div></div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <input type="time" class="small-input" id="remSleepTime" value="09:00" style="width: 125px;">
+        <label class="switch"><input type="checkbox" id="remSleep"><span></span></label>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top: 16px;" onclick="saveReminders()" data-i18n="save">Save</button>
   </div>
 </div>
 
@@ -1835,7 +2018,67 @@ body {
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="modal" id="profileModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('profileModal')">×</button>
+    <div class="modal-title" data-i18n="editProfile">Edit Profile</div>
+    <div class="field-label" data-i18n="namePlaceholder">Your name</div>
+    <input type="text" class="input" id="peName" maxlength="40">
+    <div class="grid-2">
+      <div><div class="field-label">Age</div><input type="number" class="input" id="peAge" min="10" max="100"></div>
+      <div><div class="field-label" data-i18n="gender">Gender</div>
+        <select class="input" id="peGender"><option value="male" data-i18n="male">Male</option><option value="female" data-i18n="female">Female</option></select></div>
+    </div>
+    <div class="grid-2">
+      <div><div class="field-label">Height (cm)</div><input type="number" class="input" id="peHeight" min="100" max="250"></div>
+      <div><div class="field-label" data-i18n="targetWeight">Target weight (kg)</div><input type="number" step="0.1" class="input" id="peTarget" min="20" max="300"></div>
+    </div>
+    <div class="field-label" data-i18n="goalTitle">What's your goal?</div>
+    <select class="input" id="peGoal">
+      <option value="lose" data-i18n="goalLose">Lose Weight</option>
+      <option value="gain" data-i18n="goalGain">Build Muscle</option>
+      <option value="maintain" data-i18n="goalMaintain">Stay Fit</option>
+    </select>
+    <div class="field-label" data-i18n="activityTitle">Activity level?</div>
+    <select class="input" id="peActivity">
+      <option value="1.2" data-i18n="actLow">Sedentary</option>
+      <option value="1.375" data-i18n="actLight">Light</option>
+      <option value="1.55" data-i18n="actMid">Moderate</option>
+      <option value="1.725" data-i18n="actHigh">Very Active</option>
+    </select>
+    <button class="btn-primary" onclick="saveProfile()" data-i18n="save">Save</button>
+  </div>
+</div>
+
+<div class="modal" id="goalsModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('goalsModal')">×</button>
+    <div class="modal-title" data-i18n="dailyGoals">Daily Goals</div>
+    <div class="field-label" data-i18n="stepsGoalLbl">Steps goal</div>
+    <input type="number" class="input" id="goalSteps" min="1000" max="50000" step="500">
+    <div class="field-label" data-i18n="waterGoalLbl">Water goal (glasses)</div>
+    <input type="number" class="input" id="goalWater" min="4" max="16">
+    <div class="field-label" data-i18n="calGoalLbl">Calorie goal (kcal)</div>
+    <input type="number" class="input" id="goalCalInput" min="1000" max="6000" step="50">
+    <div class="field-label" data-i18n="sleepGoalLbl">Sleep goal (hours)</div>
+    <input type="number" class="input" id="goalSleep" min="4" max="12" step="0.5">
+    <button class="btn-primary" style="background: var(--bg-elevated); color: var(--text); margin-bottom: 8px;" onclick="recalcCalories()" data-i18n="recalc">↻ Recalculate calories from profile</button>
+    <button class="btn-primary" onclick="saveGoals()" data-i18n="save">Save</button>
+  </div>
+</div>
+
+<div class="modal" id="measureModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('measureModal')">×</button>
+    <div class="modal-title" id="measureTitle">Measurement</div>
+    <input type="number" step="0.1" min="10" max="300" inputmode="decimal" class="input" id="measureInput" placeholder="cm">
+    <div id="measureHistory" style="color: var(--text-dim); font-size: 13px; margin-bottom: 12px;"></div>
+    <button class="btn-primary" onclick="saveMeasure()" data-i18n="save">Save</button>
+  </div>
+</div>
+
+<div class="offline-pill" id="offlinePill">⚡ Offline mode</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // ============ LANGUAGE ============
@@ -1876,7 +2119,16 @@ const i18n = {
     waterIntake: 'Water Intake', tapGlass: 'Tap a glass to mark as filled',
     addFood: 'Add Food', logWeight: 'Log Weight', save: 'Save',
     logSleep: 'Log Sleep', start: 'Start', pause: 'Pause', reset: 'Reset',
-    reminderNote: 'Reminders will be added in the next update with notification permissions.',
+    reminderNote: 'Get notified to drink water and work out. Reminders fire while ZenFit is open (or running in the background).',
+    installTitle: 'Install ZenFit', installSub: 'Add to home screen, works offline', install: 'Install',
+    burnedToday: 'burned today', last7: 'Last 7 Days', editProfile: 'Edit Profile', dailyGoals: 'Daily Goals',
+    importData: 'Import Data', setTotal: "Set as today's total", customFood: '+ Add custom food',
+    workSec: 'Work (s)', restSec: 'Rest (s)', rounds: 'Rounds', work: 'Work', rest: 'Rest', round: 'Round', done: 'Done!',
+    waterReminder: 'Water reminder', everyHours: 'Every N hours (8am–10pm)', workoutReminder: 'Workout reminder',
+    sleepReminder: 'Sleep log reminder', dailyAt: 'Daily at', gender: 'Gender', targetWeight: 'Target weight (kg)',
+    actLight: 'Light', stepsGoalLbl: 'Steps goal', waterGoalLbl: 'Water goal (glasses)', calGoalLbl: 'Calorie goal (kcal)',
+    sleepGoalLbl: 'Sleep goal (hours)', recalc: '↻ Recalculate calories from profile',
+    avg: 'Avg', best: 'Best', histSteps: 'Steps', histWater: 'Water', histCal: 'Calories', histSleep: 'Sleep',
     breakfast: 'Breakfast', lunch: 'Lunch', snacks: 'Snacks', dinner: 'Dinner',
     noFoodLogged: 'No food logged yet',
     catChest: 'Chest', catBack: 'Back', catLegs: 'Legs',
@@ -1919,7 +2171,16 @@ const i18n = {
     waterIntake: 'पानी का सेवन', tapGlass: 'गिलास पर टैप करें',
     addFood: 'भोजन जोड़ें', logWeight: 'वजन दर्ज करें', save: 'सेव करें',
     logSleep: 'नींद दर्ज करें', start: 'शुरू', pause: 'रोकें', reset: 'रीसेट',
-    reminderNote: 'अगले अपडेट में रिमाइंडर जोड़े जाएंगे।',
+    reminderNote: 'पानी पीने और वर्कआउट के लिए नोटिफिकेशन पाएं। रिमाइंडर तब काम करते हैं जब ZenFit खुला हो (या बैकग्राउंड में चल रहा हो)।',
+    installTitle: 'ZenFit इंस्टॉल करें', installSub: 'होम स्क्रीन पर जोड़ें, ऑफलाइन चलता है', install: 'इंस्टॉल',
+    burnedToday: 'आज बर्न', last7: 'पिछले 7 दिन', editProfile: 'प्रोफाइल बदलें', dailyGoals: 'दैनिक लक्ष्य',
+    importData: 'डेटा आयात', setTotal: 'आज का कुल सेट करें', customFood: '+ अपना भोजन जोड़ें',
+    workSec: 'वर्क (से.)', restSec: 'आराम (से.)', rounds: 'राउंड', work: 'वर्क', rest: 'आराम', round: 'राउंड', done: 'पूरा!',
+    waterReminder: 'पानी रिमाइंडर', everyHours: 'हर N घंटे (सुबह 8–रात 10)', workoutReminder: 'वर्कआउट रिमाइंडर',
+    sleepReminder: 'नींद दर्ज रिमाइंडर', dailyAt: 'रोज़ इस समय', gender: 'लिंग', targetWeight: 'लक्ष्य वजन (kg)',
+    actLight: 'हल्का', stepsGoalLbl: 'कदम लक्ष्य', waterGoalLbl: 'पानी लक्ष्य (गिलास)', calGoalLbl: 'कैलोरी लक्ष्य (kcal)',
+    sleepGoalLbl: 'नींद लक्ष्य (घंटे)', recalc: '↻ प्रोफाइल से कैलोरी दोबारा निकालें',
+    avg: 'औसत', best: 'सर्वश्रेष्ठ', histSteps: 'कदम', histWater: 'पानी', histCal: 'कैलोरी', histSleep: 'नींद',
     breakfast: 'नाश्ता', lunch: 'दोपहर का भोजन', snacks: 'स्नैक्स', dinner: 'रात का भोजन',
     noFoodLogged: 'अभी कोई भोजन दर्ज नहीं',
     catChest: 'छाती', catBack: 'पीठ', catLegs: 'पैर',
@@ -1944,22 +2205,86 @@ function applyLang() {
 function toggleLang() {
   currentLang = currentLang === 'en' ? 'hi' : 'en';
   localStorage.setItem('zenfit_lang', currentLang);
+  document.documentElement.lang = currentLang;
   applyLang();
-  renderAll();
+  if (state.user) {
+    setGreeting(); renderAll(); renderWorkoutCats(); renderBundles();
+    renderDailyChallenge(); renderDailyTip(); renderMealPicker();
+    if (timerPhase) updateTimer();
+  }
 }
 
-// ============ STATE ============
-let state = JSON.parse(localStorage.getItem('zenfit_state')) || {
-  user: null, steps: 0, water: 0, sleep: 0, weight: 0,
-  meals: { breakfast: [], lunch: [], snacks: [], dinner: [] },
-  weightHistory: [], streak: 0, lastActiveDate: null,
-  totalWorkouts: 0, totalCalsBurned: 0, totalDays: 0,
-  achievements: [], activeBundle: null, bundleProgress: {},
-  challengesCompleted: [], lastChallengeDate: null,
-  dayTasks: {}, customPlans: []
-};
+// ============ HELPERS ============
+function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key; }
+// Local date (YYYY-MM-DD) — avoids the UTC day boundary bug (5:30 AM in India)
+function todayStr(d = new Date()) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function dateAdd(str, days) {
+  const [y, m, d] = str.split('-').map(Number);
+  return todayStr(new Date(y, m - 1, d + days));
+}
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function clampNum(v, min, max) { v = +v; return isFinite(v) && v >= min && v <= max ? v : null; }
 
-function save() { localStorage.setItem('zenfit_state', JSON.stringify(state)); }
+// ============ STATE ============
+function defaultState() {
+  return {
+    user: null, steps: 0, water: 0, sleep: 0, weight: 0, burnedToday: 0,
+    meals: { breakfast: [], lunch: [], snacks: [], dinner: [] },
+    weightHistory: [], streak: 0, lastActiveDate: null,
+    totalWorkouts: 0, totalCalsBurned: 0, totalDays: 0,
+    achievements: [], activeBundle: null, bundleProgress: {},
+    challengesCompleted: [], lastChallengeDate: null,
+    dayTasks: {}, customPlans: [], customFoods: [],
+    today: null, history: [], measurements: {}, workoutLog: [],
+    goals: { steps: 10000, water: 8, sleep: 8 },
+    reminders: { water: false, waterEvery: 2, workout: false, workoutTime: '18:00', sleep: false, sleepTime: '09:00', lastFired: {} }
+  };
+}
+function loadState() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('zenfit_state')); } catch (e) { saved = null; }
+  const st = Object.assign(defaultState(), saved || {});
+  const d = defaultState();
+  st.meals = Object.assign(d.meals, st.meals || {});
+  st.goals = Object.assign(d.goals, st.goals || {});
+  st.reminders = Object.assign(d.reminders, st.reminders || {});
+  ['weightHistory', 'achievements', 'challengesCompleted', 'customPlans', 'customFoods', 'history', 'workoutLog']
+    .forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  ['bundleProgress', 'dayTasks', 'measurements'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
+  return st;
+}
+let state = loadState();
+
+function save() {
+  try { localStorage.setItem('zenfit_state', JSON.stringify(state)); }
+  catch (e) { showToast('⚠️ Storage full — export & reset old data'); }
+}
+
+// ============ DAILY ROLLOVER ============
+// Archive yesterday's numbers into history and start a fresh day
+function dayTotals() {
+  let cal = 0;
+  Object.values(state.meals).forEach(m => m.forEach(i => cal += (+i.cal || 0)));
+  return { steps: state.steps, water: state.water, sleep: state.sleep, cal, burned: state.burnedToday || 0, weight: state.weight };
+}
+function rolloverIfNeeded() {
+  const today = todayStr();
+  if (!state.today) { state.today = today; save(); return false; }
+  if (state.today === today) return false;
+  state.history = state.history.filter(h => h.date !== state.today);
+  state.history.push(Object.assign({ date: state.today }, dayTotals()));
+  state.history.sort((a, b) => a.date < b.date ? -1 : 1);
+  if (state.history.length > 120) state.history = state.history.slice(-120);
+  state.steps = 0; state.water = 0; state.sleep = 0; state.burnedToday = 0;
+  state.meals = { breakfast: [], lunch: [], snacks: [], dinner: [] };
+  state.today = today;
+  save();
+  return true;
+}
 
 // ============ ONBOARDING ============
 let onboardingData = {};
@@ -1969,14 +2294,18 @@ function nextStep(step) {
   if (currentStep === 1) {
     const name = document.getElementById('userName').value.trim();
     if (!name) { showToast('Please enter your name'); return; }
-    onboardingData.name = name;
+    onboardingData.name = name.slice(0, 40);
   }
+  if (currentStep === 2 && !onboardingData.goal) { showToast('Please select a goal'); return; }
   if (currentStep === 3) {
     const age = document.getElementById('userAge').value;
     const gender = document.getElementById('userGender').value;
     const height = document.getElementById('userHeight').value;
     const weight = document.getElementById('userWeight').value;
     if (!age || !height || !weight) { showToast('Please fill all fields'); return; }
+    if (!clampNum(age, 10, 100)) { showToast('Age should be 10–100'); return; }
+    if (!clampNum(height, 100, 250)) { showToast('Height should be 100–250 cm'); return; }
+    if (!clampNum(weight, 20, 300)) { showToast('Weight should be 20–300 kg'); return; }
     Object.assign(onboardingData, { age: +age, gender, height: +height, weight: +weight });
   }
   document.getElementById(`step${currentStep}`).classList.remove('active');
@@ -2013,7 +2342,9 @@ function finishOnboarding() {
   onboardingData.goalCal = calculateBMR(onboardingData);
   state.user = onboardingData;
   state.weight = onboardingData.weight;
-  state.weightHistory = [{ date: new Date().toISOString().split('T')[0], weight: onboardingData.weight }];
+  onboardingData.targetWeight = onboardingData.weight;
+  state.weightHistory = [{ date: todayStr(), weight: onboardingData.weight }];
+  state.today = todayStr();
   save();
   document.getElementById('onboarding').classList.add('hidden');
   document.getElementById('app').classList.add('visible');
@@ -2351,6 +2682,9 @@ const achievementsList = [
   { id: 'cal_1000', icon: '🔥', name: '1K Burned', check: s => s.totalCalsBurned >= 1000 },
   { id: 'steps_10k', icon: '🎯', name: '10K Steps', check: s => s.steps >= 10000 },
   { id: 'sleep_8', icon: '😴', name: 'Well Rested', check: s => s.sleep >= 8 },
+  { id: 'workout_50', icon: '🦾', name: '50 Workouts', check: s => s.totalWorkouts >= 50 },
+  { id: 'challenge_7', icon: '🎖️', name: '7 Challenges', check: s => (s.challengesCompleted || []).length >= 7 },
+  { id: 'program_done', icon: '🏅', name: 'Program Done', check: s => getAllBundles().some(b => (s.bundleProgress[b.id] || 0) >= b.duration) },
 ];
 
 // ============ QUOTES ============
@@ -2366,22 +2700,31 @@ const quotes = [
 ];
 
 // ============ APP FUNCTIONS ============
-function initApp() {
-  applyLang();
-  applyTheme();
-  setGreeting();
+function renderProfile() {
+  if (!state.user) return;
   // Use only first word of name to prevent overflow
   const firstName = state.user.name.split(/[\s@]/)[0].slice(0, 15);
   document.getElementById('displayName').textContent = firstName;
   document.getElementById('profileName').textContent = state.user.name;
-  document.getElementById('profileAvatar').textContent = state.user.name[0].toUpperCase();
-  document.getElementById('profileGoal').textContent = i18n[currentLang]['goal' + state.user.goal.charAt(0).toUpperCase() + state.user.goal.slice(1)];
-  const bmi = (state.user.weight / Math.pow(state.user.height/100, 2)).toFixed(1);
-  document.getElementById('profileBmi').textContent = 'BMI ' + bmi;
+  document.getElementById('profileAvatar').textContent = (state.user.name[0] || 'Z').toUpperCase();
+  const g = state.user.goal || 'maintain';
+  document.getElementById('profileGoal').textContent = t('goal' + g.charAt(0).toUpperCase() + g.slice(1));
+  const w = state.weight || state.user.weight;
+  const bmi = w / Math.pow(state.user.height / 100, 2);
+  let cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Overweight' : 'Obese';
+  document.getElementById('profileBmi').textContent = 'BMI ' + bmi.toFixed(1) + ' (' + cat + ')';
   document.getElementById('goalCal').textContent = state.user.goalCal;
-  document.getElementById('stepsGoal').textContent = '10000';
-  
+  document.getElementById('stepsGoal').textContent = state.goals.steps.toLocaleString();
+  document.getElementById('waterGoalLbl').textContent = state.goals.water;
+}
+
+function initApp() {
+  applyLang();
+  applyTheme();
+  setGreeting();
+  rolloverIfNeeded();
   checkStreak();
+  renderProfile();
   renderAll();
   renderWaterGlasses();
   renderWorkoutCats();
@@ -2393,15 +2736,19 @@ function initApp() {
   renderBundles();
   renderDailyChallenge();
   renderDailyTip();
+  renderHistory();
+  renderMeasurements();
   setRandomQuote();
+  startReminderLoop();
+  updateInstallUI();
 }
 
 function setGreeting() {
   const hour = new Date().getHours();
   let key = 'morning';
   if (hour >= 12 && hour < 17) key = 'afternoon';
-  else if (hour >= 17) key = 'evening';
-  document.getElementById('greeting').textContent = i18n[currentLang][key];
+  else if (hour >= 17 || hour < 4) key = 'evening';
+  document.getElementById('greeting').textContent = t(key);
 }
 
 function setRandomQuote() {
@@ -2409,11 +2756,11 @@ function setRandomQuote() {
 }
 
 function checkStreak() {
-  const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  const today = todayStr();
+  const yesterday = dateAdd(today, -1);
   if (state.lastActiveDate === today) return;
   if (state.lastActiveDate === yesterday) state.streak++;
-  else if (state.lastActiveDate !== today) state.streak = 1;
+  else state.streak = 1;
   state.lastActiveDate = today;
   state.totalDays++;
   save();
@@ -2421,32 +2768,34 @@ function checkStreak() {
 
 function renderAll() {
   // Steps
+  if (!state.user) return;
+  renderProfile();
   document.getElementById('stepsCount').textContent = state.steps.toLocaleString();
-  const stepsPct = Math.min(100, (state.steps/10000)*100);
+  const stepsPct = Math.min(100, (state.steps/state.goals.steps)*100);
   document.getElementById('stepsBar').style.width = stepsPct + '%';
   document.getElementById('stepsKcal').textContent = Math.round(state.steps * 0.04);
   document.getElementById('stepsKm').textContent = (state.steps * 0.0008).toFixed(1);
 
   // Water
   document.getElementById('waterCount').textContent = state.water;
-  document.getElementById('waterBar').style.width = Math.min(100, (state.water/8)*100) + '%';
+  document.getElementById('waterBar').style.width = Math.min(100, (state.water/state.goals.water)*100) + '%';
 
   // Calories
   let totalCal = 0, totalP = 0, totalC = 0, totalF = 0;
   Object.values(state.meals).forEach(meal => {
     meal.forEach(item => {
-      totalCal += item.cal; totalP += item.p; totalC += item.c; totalF += item.f;
+      totalCal += +item.cal || 0; totalP += +item.p || 0; totalC += +item.c || 0; totalF += +item.f || 0;
     });
   });
   document.getElementById('caloriesCount').textContent = totalCal;
   document.getElementById('caloriesBar').style.width = Math.min(100, (totalCal/state.user.goalCal)*100) + '%';
   document.getElementById('totalCal').textContent = totalCal;
-  document.getElementById('proteinG').textContent = totalP;
-  document.getElementById('carbsG').textContent = totalC;
-  document.getElementById('fatG').textContent = totalF;
+  document.getElementById('proteinG').textContent = Math.round(totalP);
+  document.getElementById('carbsG').textContent = Math.round(totalC);
+  document.getElementById('fatG').textContent = Math.round(totalF);
   
   // Macro circles
-  const proteinGoal = state.user.weight * 1.6;
+  const proteinGoal = (state.weight || state.user.weight) * 1.6;
   const carbGoal = state.user.goalCal * 0.5 / 4;
   const fatGoal = state.user.goalCal * 0.25 / 9;
   setCircleProgress('proteinCircle', totalP/proteinGoal);
@@ -2457,8 +2806,15 @@ function renderAll() {
   document.getElementById('weightDisplay').textContent = state.weight;
   document.getElementById('currentWeight').textContent = state.weight;
   document.getElementById('sleepCount').textContent = state.sleep;
-  document.getElementById('sleepBar').style.width = Math.min(100, (state.sleep/8)*100) + '%';
+  document.getElementById('sleepBar').style.width = Math.min(100, (state.sleep/state.goals.sleep)*100) + '%';
   document.getElementById('streakDays').textContent = state.streak;
+  document.getElementById('burnedToday').textContent = Math.round(state.burnedToday || 0);
+  // Weight bar = progress from starting weight towards target weight
+  const startW = state.weightHistory.length ? state.weightHistory[0].weight : state.weight;
+  const target = state.user.targetWeight || startW;
+  let wPct = 100;
+  if (Math.abs(startW - target) > 0.05) wPct = Math.max(0, Math.min(100, ((startW - state.weight) / (startW - target)) * 100));
+  document.getElementById('weightBar').style.width = (wPct || 3) + '%';
   
   // Profile stats
   document.getElementById('totalWorkouts').textContent = state.totalWorkouts;
@@ -2468,6 +2824,7 @@ function renderAll() {
   renderMeals();
   renderWeightChart();
   renderAchievements();
+  renderHistory();
 }
 
 function setCircleProgress(id, pct) {
@@ -2480,19 +2837,33 @@ function switchPage(name, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  el.classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
   // Re-render content for the active page so data always shows
   if (name === 'workout') { renderWorkoutCats(); renderExercises(); }
   if (name === 'diet') { renderMeals(); }
-  if (name === 'progress') { renderWeightChart(); renderAchievements(); }
+  if (name === 'progress') { renderWeightChart(); renderAchievements(); renderHistory(); renderMeasurements(); }
   if (name === 'programs') { renderBundles(); renderDailyChallenge(); renderDailyTip(); }
 }
 
 // Steps
-function addSteps() {
-  const v = +document.getElementById('stepsInput').value;
-  if (!v) return;
+function quickSteps(v) {
   state.steps += v;
+  save(); renderAll(); closeModal('stepsModal');
+  showToast('+' + v + ' steps');
+}
+function setSteps() {
+  const v = clampNum(document.getElementById('stepsInput').value, 0, 200000);
+  if (v === null) { showToast('Enter a valid number'); return; }
+  state.steps = Math.round(v);
+  document.getElementById('stepsInput').value = '';
+  save(); renderAll(); closeModal('stepsModal');
+  showToast('Steps: ' + state.steps.toLocaleString());
+}
+function addSteps() {
+  const v = clampNum(document.getElementById('stepsInput').value, 1, 100000);
+  if (!v) { showToast('Enter a valid number'); return; }
+  state.steps += Math.round(v);
   document.getElementById('stepsInput').value = '';
   save(); renderAll(); closeModal('stepsModal');
   showToast('+' + v + ' steps');
@@ -2502,31 +2873,43 @@ function addSteps() {
 function renderWaterGlasses() {
   const c = document.getElementById('waterGlasses');
   c.innerHTML = '';
-  for (let i = 0; i < 8; i++) {
+  const n = Math.max(state.goals.water, state.water);
+  for (let i = 0; i < n; i++) {
     const g = document.createElement('div');
     g.className = 'water-glass' + (i < state.water ? ' filled' : '');
     g.innerHTML = i < state.water ? '💧' : '🥛';
-    g.onclick = () => { state.water = i + 1; save(); renderAll(); renderWaterGlasses(); };
+    // tapping the last filled glass un-fills it
+    g.onclick = () => { state.water = (state.water === i + 1) ? i : i + 1; save(); renderAll(); renderWaterGlasses(); };
     c.appendChild(g);
   }
 }
 
+function changeWater(d) {
+  state.water = Math.max(0, Math.min(30, state.water + d));
+  save(); renderAll(); renderWaterGlasses();
+  if (d > 0 && state.water === state.goals.water) showToast('💧 Water goal reached!');
+}
+
 // Weight
 function logWeight() {
-  const v = +document.getElementById('weightInput').value;
-  if (!v) return;
-  state.weight = v;
-  state.weightHistory.push({ date: new Date().toISOString().split('T')[0], weight: v });
-  if (state.weightHistory.length > 30) state.weightHistory.shift();
+  const v = clampNum(document.getElementById('weightInput').value, 20, 300);
+  if (!v) { showToast('Enter weight between 20–300 kg'); return; }
+  state.weight = Math.round(v * 10) / 10;
+  const today = todayStr();
+  state.weightHistory = state.weightHistory.filter(h => h.date !== today);
+  state.weightHistory.push({ date: today, weight: state.weight });
+  if (state.weightHistory.length > 365) state.weightHistory.shift();
+  document.getElementById('weightInput').value = '';
   save(); renderAll(); closeModal('weightModal');
   showToast('Weight logged');
 }
 
 // Sleep
 function logSleep() {
-  const v = +document.getElementById('sleepInput').value;
-  if (!v) return;
+  const v = clampNum(document.getElementById('sleepInput').value, 0, 24);
+  if (v === null || document.getElementById('sleepInput').value === '') { showToast('Enter hours between 0–24'); return; }
   state.sleep = v;
+  document.getElementById('sleepInput').value = '';
   save(); renderAll(); closeModal('sleepModal');
   showToast('Sleep logged');
 }
@@ -2535,10 +2918,16 @@ function logSleep() {
 function renderFoods(filter = '') {
   const list = document.getElementById('foodList');
   list.innerHTML = '';
-  foods.filter(f => f.name.toLowerCase().includes(filter.toLowerCase())).forEach(f => {
+  const all = [...(state.customFoods || []), ...foods];
+  const matches = all.filter(f => f.name.toLowerCase().includes(filter.toLowerCase()));
+  if (!matches.length) {
+    list.innerHTML = `<div class="meal-empty">No match — add it as a custom food above</div>`;
+    return;
+  }
+  matches.forEach(f => {
     const el = document.createElement('div');
     el.className = 'food-item';
-    el.innerHTML = `<div class="food-name">${f.name}</div><div class="food-cal">${f.cal} kcal</div>`;
+    el.innerHTML = `<div class="food-name">${esc(f.name)}${f.custom ? ' ⭐' : ''}</div><div class="food-cal">${f.cal} kcal</div>`;
     el.onclick = () => addFoodToMeal(f);
     list.appendChild(el);
   });
@@ -2547,14 +2936,53 @@ function renderFoods(filter = '') {
 function filterFoods() { renderFoods(document.getElementById('foodSearch').value); }
 
 function addFoodToMeal(food) {
-  state.meals[currentMealType].push(food);
+  state.meals[currentMealType].push({ name: food.name, cal: +food.cal || 0, p: +food.p || 0, c: +food.c || 0, f: +food.f || 0 });
   save(); renderAll(); closeModal('caloriesModal');
-  showToast('+' + food.cal + ' kcal');
+  showToast('+' + food.cal + ' kcal → ' + t(currentMealType));
+}
+
+function addCustomFood() {
+  const name = document.getElementById('cfName').value.trim().slice(0, 60);
+  const cal = clampNum(document.getElementById('cfCal').value, 0, 5000);
+  if (!name || cal === null || document.getElementById('cfCal').value === '') { showToast('Enter name and kcal'); return; }
+  const food = {
+    name, cal: Math.round(cal), custom: true,
+    p: clampNum(document.getElementById('cfP').value, 0, 500) || 0,
+    c: clampNum(document.getElementById('cfC').value, 0, 1000) || 0,
+    f: clampNum(document.getElementById('cfF').value, 0, 500) || 0
+  };
+  state.customFoods = state.customFoods.filter(x => x.name.toLowerCase() !== name.toLowerCase());
+  state.customFoods.unshift(food);
+  if (state.customFoods.length > 100) state.customFoods.pop();
+  ['cfName', 'cfCal', 'cfP', 'cfC', 'cfF'].forEach(id => document.getElementById(id).value = '');
+  addFoodToMeal(food);
+}
+
+function removeFood(type, index) {
+  const item = state.meals[type][index];
+  if (!item) return;
+  state.meals[type].splice(index, 1);
+  save(); renderAll();
+  showToast('Removed ' + item.name);
+}
+
+function renderMealPicker() {
+  const c = document.getElementById('mealPicker');
+  c.innerHTML = ['breakfast', 'lunch', 'snacks', 'dinner'].map(m =>
+    `<button class="quick-btn ${m === currentMealType ? 'active' : ''}" onclick="currentMealType='${m}'; renderMealPicker();">${t(m)}</button>`).join('');
 }
 
 function openMealAdd(type) {
-  currentMealType = type;
+  if (type) currentMealType = type;
+  else {
+    const h = new Date().getHours();
+    currentMealType = h < 11 ? 'breakfast' : h < 16 ? 'lunch' : h < 19 ? 'snacks' : 'dinner';
+  }
+  renderMealPicker();
+  document.getElementById('foodSearch').value = '';
+  renderFoods();
   openModal('caloriesModal');
+  setTimeout(() => document.getElementById('foodSearch').focus(), 250);
 }
 
 function renderMeals() {
@@ -2573,7 +3001,7 @@ function renderMeals() {
       </div>
       <div class="meal-items">
         ${items.length === 0 ? `<div class="meal-empty">${i18n[currentLang].noFoodLogged}</div>` :
-          items.map((it, i) => `<div class="meal-item"><span class="meal-item-name">${it.name}</span><span class="meal-item-cal">${it.cal} kcal</span></div>`).join('')}
+          items.map((it, i) => `<div class="meal-item"><span class="meal-item-name">${esc(it.name)}</span><span class="meal-item-right"><span class="meal-item-cal">${it.cal} kcal</span><button class="meal-item-del" onclick="removeFood('${type}', ${i})" aria-label="Remove">×</button></span></div>`).join('')}
       </div>
     `;
     c.appendChild(section);
@@ -2686,7 +3114,7 @@ function showExercise(ex) {
       <button class="demo-btn primary" onclick="startExerciseTimer()" id="exStartBtn">▶ START</button>
     </div>
     
-    <button class="btn-primary" style="margin-top: 12px;" onclick="completeWorkout(${ex.cal})">✓ Complete Workout</button>
+    <button class="btn-primary" style="margin-top: 12px;" onclick="completeWorkout(${ex.cal}, '${esc(ex.name).replace(/'/g, '')}')">✓ Complete Workout</button>
   `;
   
   exerciseRepCount = 0;
@@ -2724,9 +3152,13 @@ function startExerciseTimer() {
   }
 }
 
-function completeWorkout(cal) {
+function completeWorkout(cal, name) {
   state.totalWorkouts++;
   state.totalCalsBurned += cal;
+  state.burnedToday = (state.burnedToday || 0) + cal;
+  state.workoutLog.push({ date: todayStr(), name: name || 'Workout', cal, secs: exerciseSeconds, reps: exerciseRepCount });
+  if (state.workoutLog.length > 500) state.workoutLog.shift();
+  if (exerciseTimerInt) { clearInterval(exerciseTimerInt); exerciseTimerInt = null; }
   save(); renderAll(); closeModal('exerciseModal');
   showToast('Workout complete! +' + cal + ' kcal');
 }
@@ -2747,7 +3179,7 @@ function openCustomPlan() {
 }
 
 function saveCustomPlan() {
-  const name = document.getElementById('cpName').value.trim();
+  const name = document.getElementById('cpName').value.trim().slice(0, 50);
   const days = parseInt(document.getElementById('cpDays').value);
   const goal = document.getElementById('cpGoal').value;
   const workoutText = document.getElementById('cpWorkout').value.trim();
@@ -2819,14 +3251,14 @@ function renderBundles() {
       <div class="bundle-header">
         <div class="bundle-icon" style="background: ${b.color}22; color: ${b.color}">${b.icon}</div>
         <div class="bundle-info">
-          <div class="bundle-name">${name}${b.isCustom ? ' <span style="font-size:11px; background:var(--accent); color:#0a0e1a; padding:2px 8px; border-radius:100px; vertical-align:middle; font-family:Space Grotesk;">CUSTOM</span>' : ''}</div>
+          <div class="bundle-name">${esc(name)}${b.isCustom ? ' <span style="font-size:11px; background:var(--accent); color:#0a0e1a; padding:2px 8px; border-radius:100px; vertical-align:middle; font-family:Space Grotesk;">CUSTOM</span>' : ''}</div>
           <div class="bundle-meta">
             <span>📅 ${b.duration} ${currentLang === 'hi' ? 'दिन' : 'days'}</span>
             <span>📊 ${b.level}</span>
           </div>
         </div>
       </div>
-      <div class="bundle-desc">${currentLang === 'hi' ? b.descHi : b.desc}</div>
+      <div class="bundle-desc">${esc(currentLang === 'hi' ? b.descHi : b.desc)}</div>
       <div class="bundle-tags">
         <span class="bundle-tag ${isActive ? 'active' : ''}">${isActive ? '✓ ' + (currentLang === 'hi' ? 'सक्रिय' : 'Active') : b.goal}</span>
       </div>
@@ -2854,7 +3286,7 @@ function showBundle(b) {
   document.getElementById('bundleDetail').innerHTML = `
     <div class="bundle-detail-hero" style="background: linear-gradient(135deg, ${b.color} 0%, ${b.color}cc 100%);">
       <div class="bundle-detail-icon">${b.icon}</div>
-      <div class="bundle-detail-name">${name}</div>
+      <div class="bundle-detail-name">${esc(name)}</div>
       <div class="bundle-detail-goal">🎯 ${b.goal} • ⏱️ ${b.duration} ${lang ? 'दिन' : 'days'}</div>
     </div>
     
@@ -2872,18 +3304,18 @@ function showBundle(b) {
 
     <div class="bundle-section">
       <div class="bundle-section-title">💪 ${lang ? 'दैनिक वर्कआउट' : 'Daily Workout'}</div>
-      ${b.workout.map(w => `<div class="bundle-list-item">${w}</div>`).join('')}
+      ${b.workout.map(w => `<div class="bundle-list-item">${esc(w)}</div>`).join('')}
     </div>
 
     <div class="bundle-section">
       <div class="bundle-section-title">🍎 ${lang ? 'दैनिक डाइट प्लान' : 'Daily Diet Plan'}</div>
-      ${b.diet.map(d => `<div class="bundle-list-item">${d}</div>`).join('')}
+      ${b.diet.map(d => `<div class="bundle-list-item">${esc(d)}</div>`).join('')}
     </div>
 
     <div class="bundle-section">
       <div class="bundle-section-title">💡 ${lang ? 'महत्वपूर्ण टिप्स' : 'Important Tips'}</div>
       <div style="background: ${b.color}15; border-left: 3px solid ${b.color}; padding: 14px 16px; border-radius: 8px; font-size: 14px; line-height: 1.6;">
-        ${tips}
+        ${esc(tips)}
       </div>
     </div>
 
@@ -2927,7 +3359,7 @@ function openDayTracker(bundleId) {
   document.getElementById('bundleDetail').innerHTML = `
     <div class="bundle-detail-hero" style="background: linear-gradient(135deg, ${b.color} 0%, ${b.color}cc 100%);">
       <div style="font-size: 14px; opacity: 0.9; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">${lang ? 'दिन' : 'Day'} ${currentDay} / ${b.duration}</div>
-      <div class="bundle-detail-name">${b.icon} ${lang ? b.nameHi : b.name}</div>
+      <div class="bundle-detail-name">${b.icon} ${esc(lang ? b.nameHi : b.name)}</div>
       <div class="bundle-detail-goal">${doneTasks}/${totalTasks} ${lang ? 'कार्य पूरे' : 'tasks done'}</div>
       <div style="margin-top: 16px; background: rgba(0,0,0,0.2); height: 8px; border-radius: 100px; overflow: hidden;">
         <div style="background: #fff; height: 100%; width: ${taskPct}%; border-radius: 100px; transition: width 0.4s;"></div>
@@ -2939,7 +3371,7 @@ function openDayTracker(bundleId) {
       ${b.workout.map((w, i) => `
         <div class="task-item ${tasks.workouts[i] ? 'done' : ''}" onclick="toggleTask('${bundleId}', ${currentDay}, 'workouts', ${i})">
           <div class="task-check">${tasks.workouts[i] ? '✓' : ''}</div>
-          <div class="task-text">${w}</div>
+          <div class="task-text">${esc(w)}</div>
         </div>
       `).join('')}
     </div>
@@ -2949,7 +3381,7 @@ function openDayTracker(bundleId) {
       ${b.diet.map((d, i) => `
         <div class="task-item ${tasks.meals[i] ? 'done' : ''}" onclick="toggleTask('${bundleId}', ${currentDay}, 'meals', ${i})">
           <div class="task-check">${tasks.meals[i] ? '✓' : ''}</div>
-          <div class="task-text">${d}</div>
+          <div class="task-text">${esc(d)}</div>
         </div>
       `).join('')}
     </div>
@@ -3002,6 +3434,7 @@ function completeDayAndAdvance(bundleId) {
   state.bundleProgress[bundleId] = (state.bundleProgress[bundleId] || 0) + 1;
   state.totalWorkouts++;
   state.totalCalsBurned += 200; // approx per day
+  state.burnedToday = (state.burnedToday || 0) + 200;
   
   if (state.bundleProgress[bundleId] >= b.duration) {
     closeModal('bundleModal');
@@ -3022,7 +3455,7 @@ function showProgramComplete(b) {
     <div style="text-align: center; padding: 40px 20px;">
       <div style="font-size: 100px; margin-bottom: 20px;">🏆</div>
       <div style="font-family: 'DM Serif Display', serif; font-size: 32px; margin-bottom: 8px;">${lang ? 'बधाई हो!' : 'Congratulations!'}</div>
-      <div style="color: var(--text-dim); margin-bottom: 24px; font-size: 15px;">${lang ? 'आपने पूरा किया' : "You've completed"} <br><strong style="color: ${b.color}; font-size: 18px;">${lang ? b.nameHi : b.name}</strong></div>
+      <div style="color: var(--text-dim); margin-bottom: 24px; font-size: 15px;">${lang ? 'आपने पूरा किया' : "You've completed"} <br><strong style="color: ${b.color}; font-size: 18px;">${esc(lang ? b.nameHi : b.name)}</strong></div>
       <div style="background: var(--bg-elevated); padding: 20px; border-radius: 16px; margin-bottom: 20px;">
         <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 4px;">${lang ? 'कुल दिन' : 'Total Days'}</div>
         <div style="font-family: 'DM Serif Display', serif; font-size: 36px; color: ${b.color};">${b.duration}</div>
@@ -3067,7 +3500,7 @@ function quitBundle() {
 
 // ============ DAILY CHALLENGE ============
 function renderDailyChallenge() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   // Pick challenge based on day of year (consistent for the day)
   const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
   const ch = challenges[dayOfYear % challenges.length];
@@ -3085,7 +3518,7 @@ function renderDailyChallenge() {
 }
 
 function completeChallenge() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   if (state.lastChallengeDate === today) {
     showToast(currentLang === 'hi' ? 'आज पहले ही पूरा' : 'Already done today!');
     return;
@@ -3094,7 +3527,8 @@ function completeChallenge() {
   state.challengesCompleted.push(today);
   save();
   renderDailyChallenge();
-  showToast('🎉 +10 XP earned!');
+  renderAchievements();
+  showToast(currentLang === 'hi' ? '🎉 चुनौती पूरी!' : '🎉 Challenge complete!');
 }
 
 function renderDailyTip() {
@@ -3104,9 +3538,7 @@ function renderDailyTip() {
 }
 
 function switchPageDirect(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + name).classList.add('active');
-  if (name === 'progress') { renderWeightChart(); renderAchievements(); }
+  switchPage(name, null);
 }
 
 // Weight Chart
@@ -3145,70 +3577,256 @@ function renderWeightChart() {
 function renderAchievements() {
   const c = document.getElementById('achievementsList');
   c.innerHTML = '';
+  let newly = [];
   achievementsList.forEach(a => {
-    const unlocked = a.check(state);
+    // Achievements are permanent once unlocked (daily values reset every day)
+    let unlocked = state.achievements.includes(a.id);
+    if (!unlocked && a.check(state)) { state.achievements.push(a.id); unlocked = true; newly.push(a); }
     const el = document.createElement('div');
-    el.className = 'achievement' + (unlocked ? '' : ' locked');
+    el.className = 'achievement' + (unlocked ? '' : ' locked') + (newly.includes(a) ? ' just-unlocked' : '');
     el.innerHTML = `<div class="achievement-icon">${a.icon}</div><div class="achievement-name">${a.name}</div>`;
     c.appendChild(el);
   });
+  if (newly.length) {
+    save();
+    setTimeout(() => showToast('🏆 Achievement unlocked: ' + newly.map(a => a.name).join(', ')), 2200);
+  }
 }
 
-// Timer
-let timerInterval, timerSeconds = 30, timerRunning = false, timerTotal = 30;
+// ============ HISTORY (last 7 days) ============
+let historyMetric = 'steps';
+function renderHistory() {
+  const bars = document.getElementById('historyBars');
+  if (!bars || !state.user) return;
+  const metrics = { steps: 'histSteps', water: 'histWater', cal: 'histCal', sleep: 'histSleep' };
+  document.getElementById('historyTabs').innerHTML = Object.keys(metrics).map(m =>
+    `<button class="history-tab ${m === historyMetric ? 'active' : ''}" onclick="historyMetric='${m}'; renderHistory();">${t(metrics[m])}</button>`).join('');
+  const today = todayStr();
+  const byDate = {};
+  state.history.forEach(h => byDate[h.date] = h);
+  byDate[today] = Object.assign({ date: today }, dayTotals());
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(dateAdd(today, -i));
+  const vals = days.map(d => byDate[d] ? (+byDate[d][historyMetric] || 0) : 0);
+  const max = Math.max(...vals, 1);
+  const dn = currentLang === 'hi' ? ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  bars.innerHTML = days.map((d, i) => {
+    const [y, m, dd] = d.split('-').map(Number);
+    const wd = dn[new Date(y, m - 1, dd).getDay()];
+    return `<div class="history-bar-wrap" title="${d}: ${vals[i]}">
+      <div style="font-size: 10px; color: var(--text-dim);">${vals[i] ? (vals[i] >= 1000 ? (vals[i] / 1000).toFixed(1) + 'k' : vals[i]) : ''}</div>
+      <div class="history-bar ${d === today ? 'today' : ''}" style="height: ${Math.max(3, (vals[i] / max) * 80)}%"></div>
+      <div class="history-day">${wd}</div></div>`;
+  }).join('');
+  const logged = vals.filter(v => v > 0);
+  const avg = logged.length ? logged.reduce((a, b) => a + b, 0) / logged.length : 0;
+  document.getElementById('historyAvg').textContent = t('avg') + ': ' + (historyMetric === 'sleep' ? avg.toFixed(1) : Math.round(avg).toLocaleString());
+  document.getElementById('historyBest').textContent = t('best') + ': ' + Math.max(...vals).toLocaleString();
+}
 
+// ============ MEASUREMENTS ============
+let currentMeasure = null;
+function renderMeasurements() {
+  ['chest', 'waist', 'arms', 'thighs'].forEach(k => {
+    const list = state.measurements[k] || [];
+    const el = document.getElementById('m_' + k);
+    if (el) el.textContent = list.length ? list[list.length - 1].v : '-';
+  });
+}
+function openMeasure(key) {
+  currentMeasure = key;
+  document.getElementById('measureTitle').textContent = t(key) + ' (cm)';
+  const list = state.measurements[key] || [];
+  document.getElementById('measureInput').value = list.length ? list[list.length - 1].v : '';
+  document.getElementById('measureHistory').innerHTML = list.slice(-5).reverse()
+    .map(x => `${x.date}: <strong style="color: var(--text);">${x.v} cm</strong>`).join('<br>');
+  openModal('measureModal');
+}
+function saveMeasure() {
+  const v = clampNum(document.getElementById('measureInput').value, 10, 300);
+  if (!v) { showToast('Enter a value between 10–300 cm'); return; }
+  const list = state.measurements[currentMeasure] = (state.measurements[currentMeasure] || []).filter(x => x.date !== todayStr());
+  list.push({ date: todayStr(), v: Math.round(v * 10) / 10 });
+  if (list.length > 100) list.shift();
+  save(); renderMeasurements(); closeModal('measureModal');
+  showToast(t(currentMeasure) + ' saved');
+}
+
+// ============ PROFILE / GOALS ============
+function openProfileEdit() {
+  const u = state.user;
+  document.getElementById('peName').value = u.name;
+  document.getElementById('peAge').value = u.age;
+  document.getElementById('peGender').value = u.gender;
+  document.getElementById('peHeight').value = u.height;
+  document.getElementById('peTarget').value = u.targetWeight || state.weight;
+  document.getElementById('peGoal').value = u.goal;
+  const act = document.getElementById('peActivity');
+  act.value = String(u.activity);
+  if (act.value !== String(u.activity)) act.value = '1.55';
+  openModal('profileModal');
+}
+function saveProfile() {
+  const name = document.getElementById('peName').value.trim().slice(0, 40);
+  const age = clampNum(document.getElementById('peAge').value, 10, 100);
+  const height = clampNum(document.getElementById('peHeight').value, 100, 250);
+  const target = clampNum(document.getElementById('peTarget').value, 20, 300);
+  if (!name) { showToast('Please enter your name'); return; }
+  if (!age) { showToast('Age should be 10–100'); return; }
+  if (!height) { showToast('Height should be 100–250 cm'); return; }
+  Object.assign(state.user, {
+    name, age, height, targetWeight: target || state.weight,
+    gender: document.getElementById('peGender').value,
+    goal: document.getElementById('peGoal').value,
+    activity: +document.getElementById('peActivity').value,
+  });
+  state.user.goalCal = calculateBMR(Object.assign({}, state.user, { weight: state.weight || state.user.weight }));
+  save(); renderAll(); closeModal('profileModal');
+  showToast('Profile updated • ' + state.user.goalCal + ' kcal/day');
+}
+function openGoals() {
+  document.getElementById('goalSteps').value = state.goals.steps;
+  document.getElementById('goalWater').value = state.goals.water;
+  document.getElementById('goalSleep').value = state.goals.sleep;
+  document.getElementById('goalCalInput').value = state.user.goalCal;
+  openModal('goalsModal');
+}
+function recalcCalories() {
+  document.getElementById('goalCalInput').value = calculateBMR(Object.assign({}, state.user, { weight: state.weight || state.user.weight }));
+}
+function saveGoals() {
+  const steps = clampNum(document.getElementById('goalSteps').value, 1000, 50000);
+  const water = clampNum(document.getElementById('goalWater').value, 4, 16);
+  const sleep = clampNum(document.getElementById('goalSleep').value, 4, 12);
+  const cal = clampNum(document.getElementById('goalCalInput').value, 1000, 6000);
+  if (!steps || !water || !sleep || !cal) { showToast('Please enter valid goals'); return; }
+  state.goals = { steps: Math.round(steps), water: Math.round(water), sleep };
+  state.user.goalCal = Math.round(cal);
+  save(); renderAll(); renderWaterGlasses(); closeModal('goalsModal');
+  showToast('Goals updated');
+}
+
+// ============ HIIT TIMER (work / rest / rounds) ============
+let timerInterval = null, timerSeconds = 30, timerRunning = false, timerTotal = 30;
+let timerPhase = 'work', timerRound = 1;
+let audioCtx = null;
+
+function hiitCfg() {
+  return {
+    work: clampNum(document.getElementById('hiitWork').value, 5, 600) || 30,
+    rest: clampNum(document.getElementById('hiitRest').value, 0, 600) ?? 15,
+    rounds: clampNum(document.getElementById('hiitRounds').value, 1, 50) || 8
+  };
+}
+function beep(freq = 880, dur = 0.15) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.2, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
 function toggleTimer() {
   if (timerRunning) {
     clearInterval(timerInterval);
     timerRunning = false;
-    document.getElementById('timerToggle').textContent = i18n[currentLang].start;
-  } else {
-    timerRunning = true;
-    document.getElementById('timerToggle').textContent = i18n[currentLang].pause;
-    timerInterval = setInterval(() => {
-      timerSeconds--;
-      updateTimer();
-      if (timerSeconds <= 0) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        document.getElementById('timerToggle').textContent = i18n[currentLang].start;
-        showToast('Time up!');
-        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-      }
-    }, 1000);
+    document.getElementById('timerToggle').textContent = t('start');
+    return;
   }
+  if (timerPhase === 'done') resetTimer();
+  timerRunning = true;
+  beep(660);
+  document.getElementById('timerToggle').textContent = t('pause');
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    if (timerSeconds > 0 && timerSeconds <= 3) beep(520, 0.1);
+    if (timerSeconds <= 0) nextPhase();
+    updateTimer();
+  }, 1000);
 }
-
+function nextPhase() {
+  const cfg = hiitCfg();
+  if (timerPhase === 'work' && cfg.rest > 0 && timerRound < cfg.rounds) {
+    timerPhase = 'rest'; timerSeconds = timerTotal = cfg.rest;
+    beep(440, 0.3);
+  } else if (timerRound < cfg.rounds) {
+    timerRound++; timerPhase = 'work'; timerSeconds = timerTotal = cfg.work;
+    beep(988, 0.3);
+  } else {
+    clearInterval(timerInterval);
+    timerRunning = false; timerPhase = 'done'; timerSeconds = 0;
+    document.getElementById('timerToggle').textContent = t('start');
+    beep(1200, 0.5);
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+    const cal = Math.round(cfg.work * cfg.rounds / 60 * 10);
+    state.totalWorkouts++; state.totalCalsBurned += cal; state.burnedToday = (state.burnedToday || 0) + cal;
+    state.workoutLog.push({ date: todayStr(), name: 'HIIT ' + cfg.rounds + 'x' + cfg.work + 's', cal, secs: (cfg.work + cfg.rest) * cfg.rounds });
+    save(); renderAll();
+    showToast('🔥 HIIT done! +' + cal + ' kcal');
+    return;
+  }
+  if (navigator.vibrate) navigator.vibrate(150);
+}
 function resetTimer() {
   clearInterval(timerInterval);
-  timerSeconds = 30;
+  const cfg = hiitCfg();
+  timerPhase = 'work'; timerRound = 1;
+  timerSeconds = timerTotal = cfg.work;
   timerRunning = false;
-  document.getElementById('timerToggle').textContent = i18n[currentLang].start;
+  document.getElementById('timerToggle').textContent = t('start');
   updateTimer();
 }
-
-function updTimer() {}
 function updateTimer() {
   const m = Math.floor(timerSeconds / 60);
   const s = timerSeconds % 60;
   document.getElementById('timerTime').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  const pct = timerSeconds / timerTotal;
+  const pct = timerTotal ? timerSeconds / timerTotal : 0;
   document.getElementById('timerProgress').style.strokeDashoffset = 691 * (1 - pct);
+  const ph = document.getElementById('timerPhase');
+  ph.textContent = timerPhase === 'done' ? t('done') : t(timerPhase);
+  ph.className = 'timer-phase' + (timerPhase === 'rest' ? ' rest' : '');
+  document.getElementById('timerProgress').style.stroke = timerPhase === 'rest' ? 'var(--blue)' : 'var(--accent)';
+  document.getElementById('timerRound').textContent = t('round') + ' ' + timerRound + ' / ' + hiitCfg().rounds;
 }
 
 // Modal
-function openModal(id) { document.getElementById(id).classList.add('visible'); }
-function closeModal(id) { document.getElementById(id).classList.remove('visible'); }
+function openModal(id) {
+  if (id === 'waterModal') renderWaterGlasses();
+  if (id === 'timerModal' && !timerRunning && timerPhase !== 'done') resetTimer();
+  document.getElementById(id).classList.add('visible');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('visible');
+  if (id === 'exerciseModal' && exerciseTimerInt) { clearInterval(exerciseTimerInt); exerciseTimerInt = null; }
+  if (!document.querySelector('.modal.visible')) document.body.style.overflow = '';
+}
+// Close modals by tapping the dark backdrop or pressing Escape
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const open = [...document.querySelectorAll('.modal.visible')].pop(); if (open) closeModal(open.id); }
+  if (e.key === 'Enter' && e.target.matches('#stepsInput')) addSteps();
+  if (e.key === 'Enter' && e.target.matches('#weightInput')) logWeight();
+  if (e.key === 'Enter' && e.target.matches('#sleepInput')) logSleep();
+  if (e.key === 'Enter' && e.target.matches('#measureInput')) saveMeasure();
+  if (e.key === 'Enter' && e.target.matches('#userName')) nextStep(2);
+});
 
 // Theme
 function toggleTheme() {
-  const t = document.documentElement.dataset.theme === 'light' ? '' : 'light';
-  document.documentElement.dataset.theme = t;
-  localStorage.setItem('zenfit_theme', t);
+  const th = document.documentElement.dataset.theme === 'light' ? '' : 'light';
+  localStorage.setItem('zenfit_theme', th);
+  applyTheme();
 }
 function applyTheme() {
-  const t = localStorage.getItem('zenfit_theme') || '';
-  document.documentElement.dataset.theme = t;
+  const th = localStorage.getItem('zenfit_theme') || '';
+  document.documentElement.dataset.theme = th;
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = th === 'light' ? '🌙' : '☀️';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = th === 'light' ? '#f5f5f0' : '#0a0e1a';
 }
 
 // Toast
@@ -3216,7 +3834,8 @@ function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('visible');
-  setTimeout(() => t.classList.remove('visible'), 2000);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('visible'), 2200);
 }
 
 // Export
@@ -3226,25 +3845,195 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'zenfit-data.json';
+  a.download = 'zenfit-backup-' + todayStr() + '.json';
+  document.body.appendChild(a);
   a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
   showToast('Data exported');
 }
 
+function importData(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || typeof data !== 'object' || !data.user || !data.user.name) throw new Error('bad');
+      if (!confirm('Replace current data with this backup?')) return;
+      localStorage.setItem('zenfit_state', JSON.stringify(data));
+      showToast('Backup restored');
+      setTimeout(() => location.reload(), 600);
+    } catch (e) {
+      showToast('⚠️ Invalid ZenFit backup file');
+    }
+  };
+  reader.readAsText(file);
+}
+
 function resetApp() {
-  if (confirm('Reset all data? This cannot be undone.')) {
+  if (confirm('Reset all data? This cannot be undone.\n\nTip: Export your data first.')) {
     localStorage.removeItem('zenfit_state');
     location.reload();
   }
 }
 
+// ============ REMINDERS ============
+let reminderLoop = null;
+function openReminders() {
+  const r = state.reminders;
+  document.getElementById('remWater').checked = r.water;
+  document.getElementById('remWaterEvery').value = r.waterEvery;
+  document.getElementById('remWorkout').checked = r.workout;
+  document.getElementById('remWorkoutTime').value = r.workoutTime;
+  document.getElementById('remSleep').checked = r.sleep;
+  document.getElementById('remSleepTime').value = r.sleepTime;
+  openModal('reminderModal');
+}
+async function saveReminders() {
+  const r = state.reminders;
+  r.water = document.getElementById('remWater').checked;
+  r.waterEvery = clampNum(document.getElementById('remWaterEvery').value, 1, 6) || 2;
+  r.workout = document.getElementById('remWorkout').checked;
+  r.workoutTime = document.getElementById('remWorkoutTime').value || '18:00';
+  r.sleep = document.getElementById('remSleep').checked;
+  r.sleepTime = document.getElementById('remSleepTime').value || '09:00';
+  if ((r.water || r.workout || r.sleep) && 'Notification' in window && Notification.permission === 'default') {
+    try { await Notification.requestPermission(); } catch (e) {}
+  }
+  save(); closeModal('reminderModal');
+  if ((r.water || r.workout || r.sleep) && (!('Notification' in window) || Notification.permission !== 'granted')) {
+    showToast('Reminders on (in-app only — notifications blocked)');
+  } else {
+    showToast('🔔 Reminders saved');
+  }
+  startReminderLoop();
+}
+function notify(title, body) {
+  if ('Notification' in window && Notification.permission === 'granted') {
+    const opts = { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: title };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => {});
+    } else {
+      try { new Notification(title, opts); } catch (e) {}
+    }
+  }
+  showToast(title);
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+}
+function checkReminders() {
+  if (!state.user) return;
+  const r = state.reminders, now = new Date(), today = todayStr();
+  const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const fired = r.lastFired || (r.lastFired = {});
+  if (r.water && now.getHours() >= 8 && now.getHours() < 22 && state.water < state.goals.water) {
+    const last = fired.water || 0;
+    if (Date.now() - last >= r.waterEvery * 3600000) {
+      fired.water = Date.now(); save();
+      if (last) notify('💧 Time to drink water', `${state.water}/${state.goals.water} glasses today`);
+    }
+  }
+  if (r.workout && hm >= r.workoutTime && fired.workout !== today) {
+    fired.workout = today; save();
+    if (!state.workoutLog.some(w => w.date === today)) notify('💪 Workout time!', 'Your body will thank you. Let\'s go!');
+  }
+  if (r.sleep && hm >= r.sleepTime && fired.sleep !== today) {
+    fired.sleep = today; save();
+    if (!state.sleep) notify('😴 Log your sleep', 'How many hours did you sleep last night?');
+  }
+}
+function startReminderLoop() {
+  clearInterval(reminderLoop);
+  const r = state.reminders;
+  if (r.water || r.workout || r.sleep) {
+    if (r.water && !r.lastFired.water) { r.lastFired.water = Date.now(); save(); }
+    checkReminders();
+    reminderLoop = setInterval(checkReminders, 60000);
+  }
+}
+
+// ============ PWA: install + offline ============
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  updateInstallUI();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstall = null;
+  localStorage.setItem('zenfit_installed', '1');
+  updateInstallUI();
+  showToast('✅ ZenFit installed!');
+});
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+function updateInstallUI() {
+  const can = !isStandalone() && (deferredInstall || isIOS());
+  const dismissed = localStorage.getItem('zenfit_install_dismissed') === '1';
+  const banner = document.getElementById('installBanner');
+  if (banner) banner.classList.toggle('visible', !!(can && !dismissed));
+  const mi = document.getElementById('installMenuItem');
+  if (mi) mi.style.display = can ? 'flex' : 'none';
+}
+async function installApp() {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    try { await deferredInstall.userChoice; } catch (e) {}
+    deferredInstall = null;
+    updateInstallUI();
+  } else if (isIOS()) {
+    alert(currentLang === 'hi' ? 'Safari में Share बटन ⬆️ दबाएं, फिर "Add to Home Screen" चुनें।' : 'In Safari, tap the Share button ⬆️ then choose "Add to Home Screen".');
+  } else {
+    showToast('Use your browser menu → "Install app"');
+  }
+}
+function dismissInstall() {
+  localStorage.setItem('zenfit_install_dismissed', '1');
+  updateInstallUI();
+}
+function updateOnline() {
+  document.getElementById('offlinePill').classList.toggle('visible', !navigator.onLine);
+}
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+// New day while the app stays open → roll over automatically
+function onResume() {
+  if (!state.user) return;
+  if (rolloverIfNeeded()) {
+    checkStreak();
+    renderAll(); renderWaterGlasses(); renderDailyChallenge(); renderDailyTip(); setGreeting();
+    showToast(currentLang === 'hi' ? '🌅 नया दिन, नई शुरुआत!' : '🌅 New day — fresh start!');
+  }
+  setGreeting();
+  checkReminders();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) onResume(); });
+setInterval(onResume, 60000);
+
 // Init
 applyLang();
 applyTheme();
+updateOnline();
+if (location.hash === '#log-water' || location.hash === '#log-food' || location.hash === '#workout') {
+  window.__zenfitShortcut = location.hash;
+}
 if (state.user) {
   document.getElementById('onboarding').classList.add('hidden');
   document.getElementById('app').classList.add('visible');
   initApp();
+  const sc = window.__zenfitShortcut;
+  if (sc === '#log-water') openModal('waterModal');
+  if (sc === '#log-food') openMealAdd();
+  if (sc === '#workout') switchPage('workout', document.querySelectorAll('.nav-item')[2]);
+  if (sc) history.replaceState(null, '', location.pathname);
 }
 </script>
 </body>
