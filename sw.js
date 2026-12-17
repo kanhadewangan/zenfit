@@ -1,9 +1,10 @@
 // ZenFit service worker — offline support
-const CACHE = 'zenfit-v2';
+const CACHE = 'zenfit-v3';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
+  './vendor/gsap.min.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

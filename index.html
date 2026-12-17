@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#0b100d">
 <meta name="description" content="ZenFit - Your complete fitness companion">
 <title>ZenFit - Fitness Reimagined</title>
 <link rel="manifest" href="manifest.json">
@@ -15,42 +15,42 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZenFit">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;600&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 :root {
-  --bg: #0a0e1a;
-  --bg-card: #131826;
-  --bg-elevated: #1a2032;
-  --accent: #c4ff3d;
-  --accent-dim: #8fb82e;
+  --bg: #0b100d;
+  --bg-card: #131a15;
+  --bg-elevated: #1b241d;
+  --accent: #ff7a3d;
+  --accent-dim: #e0562a;
   --text: #ffffff;
-  --text-dim: #8b92a8;
-  --text-mute: #5a6178;
-  --border: #232938;
+  --text-dim: #9aa79c;
+  --text-mute: #68756b;
+  --border: #232d25;
   --danger: #ff4757;
   --success: #2ed573;
   --warning: #ffa502;
-  --blue: #4facfe;
-  --purple: #a78bfa;
+  --blue: #6ec3d9;
+  --purple: #e8c27a;
   --pink: #ec4899;
 }
 
 [data-theme="light"] {
-  --bg: #f5f5f0;
+  --bg: #f4efe6;
   --bg-card: #ffffff;
-  --bg-elevated: #fafaf5;
-  --text: #0a0e1a;
-  --text-dim: #5a6178;
-  --text-mute: #8b92a8;
-  --border: #e5e5e0;
+  --bg-elevated: #faf6ec;
+  --text: #0b100d;
+  --text-dim: #68756b;
+  --text-mute: #9aa79c;
+  --border: #e6dfd2;
 }
 
 html, body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
   transition: background 0.3s, color 0.3s;
@@ -63,7 +63,7 @@ body {
   position: relative;
 }
 
-.serif { font-family: 'DM Serif Display', serif; font-weight: 400; }
+.serif { font-family: 'Fraunces', serif; font-weight: 400; }
 .mono { font-family: 'JetBrains Mono', monospace; }
 
 /* ===== ONBOARDING ===== */
@@ -81,7 +81,7 @@ body {
 .onboarding.hidden { display: none; }
 
 .ob-logo {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 48px;
   text-align: center;
   margin: 40px 0 8px;
@@ -107,7 +107,7 @@ body {
 }
 
 .ob-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 32px;
   margin-bottom: 8px;
   line-height: 1.2;
@@ -183,7 +183,7 @@ body {
   width: 100%;
   padding: 20px;
   background: var(--accent);
-  color: #0a0e1a;
+  color: #0b100d;
   border: none;
   border-radius: 16px;
   font-size: 16px;
@@ -240,7 +240,7 @@ body {
 }
 
 .username {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 28px;
   white-space: nowrap;
   overflow: hidden;
@@ -276,7 +276,7 @@ body {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
   border-radius: 24px;
   padding: 24px;
-  color: #0a0e1a;
+  color: #0b100d;
   margin-bottom: 20px;
   position: relative;
   overflow: hidden;
@@ -302,7 +302,7 @@ body {
 }
 
 .hero-value {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 56px;
   line-height: 1;
   margin-bottom: 4px;
@@ -322,7 +322,7 @@ body {
 
 .hero-progress-bar {
   height: 100%;
-  background: #0a0e1a;
+  background: #0b100d;
   border-radius: 100px;
   transition: width 0.6s ease;
 }
@@ -374,7 +374,7 @@ body {
 }
 
 .stat-value {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 28px;
   line-height: 1;
 }
@@ -392,7 +392,7 @@ body {
 .stat-bar-fill { height: 100%; border-radius: 100px; transition: width 0.5s; }
 
 .section-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 22px;
   margin: 24px 0 16px;
   display: flex;
@@ -401,7 +401,7 @@ body {
 }
 
 .section-title a {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 13px;
   color: var(--accent);
   text-decoration: none;
@@ -426,7 +426,7 @@ body {
 
 .streak-info { flex: 1; }
 .streak-number {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 32px;
   line-height: 1;
 }
@@ -442,7 +442,7 @@ body {
 }
 
 .quote-text {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 18px;
   line-height: 1.4;
   font-style: italic;
@@ -476,7 +476,7 @@ body {
 
 .workout-cat.active {
   background: var(--accent);
-  color: #0a0e1a;
+  color: #0b100d;
   border-color: var(--accent);
 }
 
@@ -527,7 +527,7 @@ body {
 }
 
 .macro-total-value {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 56px;
   line-height: 1;
 }
@@ -586,7 +586,7 @@ body {
 
 .meal-add {
   background: var(--accent);
-  color: #0a0e1a;
+  color: #0b100d;
   border: none;
   width: 32px;
   height: 32px;
@@ -628,7 +628,7 @@ body {
 }
 
 .chart-title { font-size: 14px; color: var(--text-dim); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
-.chart-value { font-family: 'DM Serif Display', serif; font-size: 36px; line-height: 1; margin-bottom: 16px; }
+.chart-value { font-family: 'Fraunces', serif; font-size: 36px; line-height: 1; margin-bottom: 16px; }
 
 .chart-svg { width: 100%; height: 140px; }
 
@@ -646,7 +646,7 @@ body {
 }
 
 .measurement-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-.measurement-value { font-family: 'DM Serif Display', serif; font-size: 24px; }
+.measurement-value { font-family: 'Fraunces', serif; font-size: 24px; }
 .measurement-unit { font-size: 12px; color: var(--text-dim); margin-left: 4px; }
 
 .achievements {
@@ -688,11 +688,11 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 36px;
-  font-family: 'DM Serif Display', serif;
-  color: #0a0e1a;
+  font-family: 'Fraunces', serif;
+  color: #0b100d;
 }
 
-.profile-name { font-family: 'DM Serif Display', serif; font-size: 24px; margin-bottom: 4px; }
+.profile-name { font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 4px; }
 .profile-meta { font-size: 13px; color: var(--text-dim); }
 
 .profile-stats {
@@ -710,7 +710,7 @@ body {
   text-align: center;
 }
 
-.profile-stat-value { font-family: 'DM Serif Display', serif; font-size: 22px; }
+.profile-stat-value { font-family: 'Fraunces', serif; font-size: 22px; }
 .profile-stat-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
 
 .menu-list {
@@ -782,7 +782,7 @@ body {
 .bundle-info { flex: 1; min-width: 0; }
 
 .bundle-name {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 20px;
   line-height: 1.2;
   margin-bottom: 4px;
@@ -824,7 +824,7 @@ body {
 
 .bundle-tag.active {
   background: var(--accent);
-  color: #0a0e1a;
+  color: #0b100d;
 }
 
 .bundle-progress {
@@ -860,7 +860,7 @@ body {
 }
 
 .bundle-detail-icon { font-size: 64px; margin-bottom: 12px; }
-.bundle-detail-name { font-family: 'DM Serif Display', serif; font-size: 32px; line-height: 1.1; margin-bottom: 8px; }
+.bundle-detail-name { font-family: 'Fraunces', serif; font-size: 32px; line-height: 1.1; margin-bottom: 8px; }
 .bundle-detail-goal { font-size: 14px; opacity: 0.9; }
 
 .bundle-section {
@@ -918,7 +918,7 @@ body {
   display: inline-block;
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 10px 30px rgba(196, 255, 61, 0.3));
+  filter: drop-shadow(0 10px 30px rgba(255, 122, 61, 0.3));
 }
 
 /* Push up animation */
@@ -972,7 +972,7 @@ body {
 
 .demo-counter {
   margin-top: 20px;
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 48px;
   color: var(--accent);
   position: relative;
@@ -1012,7 +1012,7 @@ body {
 
 .demo-btn.primary {
   background: var(--accent);
-  color: #0a0e1a;
+  color: #0b100d;
   border-color: var(--accent);
 }
 
@@ -1021,8 +1021,8 @@ body {
 }
 
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(196, 255, 61, 0.4); }
-  100% { box-shadow: 0 0 0 30px rgba(196, 255, 61, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 61, 0.4); }
+  100% { box-shadow: 0 0 0 30px rgba(255, 122, 61, 0); }
 }
 
 /* Task items - day tracker */
@@ -1043,7 +1043,7 @@ body {
 
 .task-item.done {
   border-color: var(--accent);
-  background: rgba(196, 255, 61, 0.08);
+  background: rgba(255, 122, 61, 0.08);
 }
 
 .task-check {
@@ -1057,7 +1057,7 @@ body {
   flex-shrink: 0;
   font-weight: 700;
   font-size: 16px;
-  color: #0a0e1a;
+  color: #0b100d;
   transition: all 0.2s;
 }
 
@@ -1138,7 +1138,7 @@ body {
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
 .modal-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 24px;
   margin-bottom: 20px;
 }
@@ -1175,7 +1175,7 @@ body {
   width: 100%;
   padding: 18px;
   background: var(--accent);
-  color: #0a0e1a;
+  color: #0b100d;
   border: none;
   border-radius: 14px;
   font-size: 15px;
@@ -1256,7 +1256,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Fraunces', serif;
   font-size: 64px;
 }
 
@@ -1280,7 +1280,7 @@ body {
   letter-spacing: 1px;
 }
 
-.timer-btn.primary { background: var(--accent); color: #0a0e1a; border-color: var(--accent); }
+.timer-btn.primary { background: var(--accent); color: #0b100d; border-color: var(--accent); }
 
 /* ===== TOAST ===== */
 .toast {
@@ -1363,7 +1363,7 @@ body {
   background: var(--text-dim); border-radius: 50%; transition: 0.2s;
 }
 .switch input:checked + span { background: var(--accent); border-color: var(--accent); }
-.switch input:checked + span::before { transform: translateX(20px); background: #0a0e1a; }
+.switch input:checked + span::before { transform: translateX(20px); background: #0b100d; }
 .small-input {
   width: 100%; padding: 10px 12px; background: var(--bg-elevated); border: 1px solid var(--border);
   border-radius: 10px; color: var(--text); font-family: inherit; font-size: 14px;
@@ -1382,7 +1382,7 @@ body {
   padding: 6px 12px; border-radius: 100px; font-size: 12px; cursor: pointer;
   background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-dim); font-family: inherit;
 }
-.history-tab.active { background: var(--accent); color: #0a0e1a; border-color: var(--accent); font-weight: 700; }
+.history-tab.active { background: var(--accent); color: #0b100d; border-color: var(--accent); font-weight: 700; }
 .history-summary { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; color: var(--text-dim); }
 .install-banner {
   display: none; align-items: center; gap: 12px; background: var(--bg-card);
@@ -1392,7 +1392,7 @@ body {
 .install-banner-text { flex: 1; font-size: 13px; }
 .install-banner-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
 .install-banner button {
-  background: var(--accent); color: #0a0e1a; border: none; border-radius: 10px;
+  background: var(--accent); color: #0b100d; border: none; border-radius: 10px;
   padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
 .install-banner .ib-close { background: none; color: var(--text-dim); padding: 4px 6px; font-size: 18px; }
@@ -1401,15 +1401,117 @@ body {
 .timer-round { text-align: center; color: var(--text-dim); font-size: 12px; margin-bottom: 8px; }
 .offline-pill {
   position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); z-index: 150;
-  background: var(--warning); color: #0a0e1a; font-size: 12px; font-weight: 700;
+  background: var(--warning); color: #0b100d; font-size: 12px; font-weight: 700;
   padding: 6px 14px; border-radius: 100px; display: none;
 }
 .offline-pill.visible { display: block; }
 .achievement.just-unlocked { animation: pop 0.6s ease; }
 @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* ===== REDESIGN LAYER: warm ink + ember, Fraunces/Bricolage ===== */
+:root { --bg-deep:#060906; --sage:#a9d8a0; --ease:cubic-bezier(.16,1,.3,1); }
+[data-theme="light"] { --bg-deep:#e9e2d3; }
+html { background: var(--bg-deep); }
+body { font-feature-settings:"ss01"; -webkit-font-smoothing:antialiased; padding-bottom:116px;
+  background:
+    radial-gradient(120% 40% at 100% 0, rgba(255,122,61,.10), transparent 60%),
+    radial-gradient(90% 30% at 0 18%, rgba(169,216,160,.06), transparent 60%),
+    var(--bg); }
+.serif, .username, .section-title, .hero-value, .stat-value, .ob-title, .ob-logo { letter-spacing:-.02em; }
+.ob-logo span, .username em { font-style:italic; font-weight:300; }
+.ob-logo { font-weight:300; font-size:64px; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* cards: one family, hairline, soft depth */
+.stat-card,.streak-card,.quote-card,.macro-card,.meal-section,.chart-card,.measurement,.achievement,.menu-list,
+.bundle-card,.exercise-card,.history-card,.profile-stat,.icon-btn,.workout-cat,.ob-option,.ob-input,.ob-select {
+  border-radius:22px; border:1px solid var(--border); background:var(--bg-card);
+  transition:border-color .25s, background .25s, box-shadow .25s; }
+.stat-card:hover,.bundle-card:hover,.exercise-card:hover,.ob-option:hover,.workout-cat:hover,.icon-btn:hover { border-color:rgba(255,122,61,.55); }
+.stat-card:active,.bundle-card:active,.task-item:active { transform:none; }
+.stat-card,.bundle-card,.exercise-card,.hero-card,.ob-option,.nav-item,.icon-btn { will-change:transform; }
+.icon-btn { border-radius:14px; }
+.stat-label,.greeting,.hero-label { letter-spacing:.14em; font-size:11px; font-weight:600; }
+.stat-icon { border-radius:14px; }
+.stat-value { font-weight:400; font-size:32px; }
+.section-title { font-weight:400; font-size:26px; }
+
+/* hero: ember sun, grain, orbiting ring */
+.hero-card { border-radius:30px; padding:28px 26px; color:#140a05; isolation:isolate;
+  background: radial-gradient(120% 120% at 85% 0, #ffb067 0%, #ff7a3d 42%, #e0562a 100%); }
+.hero-card::before { display:none; }
+.hero-card::after { content:""; position:absolute; inset:0; z-index:-1; opacity:.18; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hero-orb { position:absolute; right:-70px; top:-70px; width:240px; height:240px; border-radius:50%; z-index:-1;
+  border:1.5px solid rgba(20,10,5,.22); box-shadow: inset 0 0 0 28px rgba(255,255,255,.07), inset 0 0 0 29px rgba(20,10,5,.12); }
+.hero-value { font-size:72px; font-weight:300; }
+.hero-progress { height:10px; background:rgba(20,10,5,.18); }
+.hero-progress-bar { background:#140a05; }
+
+/* streak */
+.streak-card { background:linear-gradient(120deg,var(--bg-card),var(--bg-elevated)); }
+.quote-card { background:transparent; border-style:dashed; }
+.quote-text { font-family:'Fraunces',serif; font-style:italic; font-weight:300; }
+
+/* floating glass tab bar with sliding pill */
+.bottom-nav { left:max(12px,calc(50% - 228px)); right:max(12px,calc(50% - 228px)); width:auto; max-width:none; transform:none;
+  bottom:calc(12px + env(safe-area-inset-bottom)); padding:6px; border:1px solid var(--border); border-radius:26px;
+  background:color-mix(in srgb,var(--bg-card) 78%,transparent); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55); }
+.nav-item { position:relative; z-index:1; padding:9px 4px; border-radius:20px; }
+.nav-item.active { color:#140a05; }
+.nav-pill { position:absolute; left:0; top:0; z-index:0; border-radius:20px; background:var(--accent); pointer-events:none; }
+.nav-label { letter-spacing:.08em; }
+
+/* buttons */
+.ob-btn,.btn-primary { border-radius:18px; font-weight:700; letter-spacing:.01em; }
+.modal { backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); background:rgba(4,7,5,.62); }
+.modal-content { border-radius:30px 30px 0 0; animation:none; border:1px solid var(--border); border-bottom:0; }
+.ob-step.active { animation:none; }
+.onboarding { left:max(0px,calc(50% - 240px)); right:max(0px,calc(50% - 240px)); inset-block:0; }
+
+/* desktop: the pitch beside the app */
+.side { display:none; }
+@media (min-width:1100px) {
+  body { border-inline:1px solid var(--border); }
+  .side { display:flex; position:fixed; top:0; bottom:0; width:calc(50% - 240px - 48px); max-width:380px; flex-direction:column; justify-content:center; gap:22px; z-index:1; }
+  .side-l { left:max(32px,calc(50% - 240px - 48px - 380px)); }
+  .side-r { right:max(32px,calc(50% - 240px - 48px - 380px)); }
+  .side .eyebrow { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .side h2 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(40px,3.6vw,56px); line-height:1.02; letter-spacing:-.03em; }
+  .side h2 em { color:var(--accent); font-weight:300; }
+  .side p { color:var(--text-dim); font-size:16px; line-height:1.55; max-width:34ch; }
+  .side-ring { width:132px; height:132px; }
+  .side-ring circle { fill:none; stroke-width:9; stroke-linecap:round; }
+  .side-ring .bg { stroke:var(--border); } .side-ring .fg { stroke:var(--accent); }
+  .side ol { list-style:none; display:grid; gap:0; counter-reset:f; }
+  .side li { counter-increment:f; display:grid; grid-template-columns:36px 1fr; padding:16px 0; border-top:1px solid var(--border); }
+  .side li::before { content:"0" counter(f); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); padding-top:3px; }
+  .side li b { display:block; font-family:'Fraunces',serif; font-weight:400; font-size:20px; margin-bottom:2px; }
+  .side li span { color:var(--text-dim); font-size:14px; line-height:1.45; }
+}
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;transition-duration:.01ms!important} }
 </style>
 </head>
 <body>
+
+<!-- Desktop side panels: what ZenFit is -->
+<aside class="side side-l" aria-hidden="true">
+  <div class="eyebrow">ZenFit · fitness &amp; wellness</div>
+  <h2>Move. Eat. Rest. <em>Notice the change.</em></h2>
+  <p>One quiet place for your steps, water, meals, sleep and workouts. Private on your device and ready offline.</p>
+  <svg class="side-ring" viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="56"/><circle class="fg" cx="66" cy="66" r="56" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 66 66)"/></svg>
+</aside>
+<aside class="side side-r" aria-hidden="true">
+  <div class="eyebrow">What's inside</div>
+  <ol>
+    <li><div><b>Daily tracking</b><span>Steps, water, sleep, weight and calories reset each morning and land in your history.</span></div></li>
+    <li><div><b>Indian food diary</b><span>A food database of everyday meals, macro rings and your own custom foods.</span></div></li>
+    <li><div><b>Workouts and HIIT</b><span>Rep counter, work and rest timer, and day-by-day transformation plans.</span></div></li>
+    <li><div><b>English and Hindi</b><span>Installable, offline, and your data never leaves your phone.</span></div></li>
+  </ol>
+</aside>
+
 
 <!-- ============ ONBOARDING ============ -->
 <div class="onboarding" id="onboarding">
@@ -1546,7 +1648,7 @@ body {
 
     <div class="stats-grid">
       <div class="stat-card" onclick="openModal('waterModal')">
-        <div class="stat-icon" style="background: rgba(79,172,254,0.15); color: var(--blue)">💧</div>
+        <div class="stat-icon" style="background: rgba(110, 195, 217,0.15); color: var(--blue)">💧</div>
         <div class="stat-label" data-i18n="water">Water</div>
         <div class="stat-value"><span id="waterCount">0</span><span class="stat-unit">/ <span id="waterGoalLbl">8</span></span></div>
         <div class="stat-bar"><div class="stat-bar-fill" id="waterBar" style="background: var(--blue); width: 0%"></div></div>
@@ -1560,7 +1662,7 @@ body {
       </div>
 
       <div class="stat-card" onclick="openModal('weightModal')">
-        <div class="stat-icon" style="background: rgba(167,139,250,0.15); color: var(--purple)">⚖️</div>
+        <div class="stat-icon" style="background: rgba(232, 194, 122,0.15); color: var(--purple)">⚖️</div>
         <div class="stat-label" data-i18n="weight">Weight</div>
         <div class="stat-value"><span id="weightDisplay">0</span><span class="stat-unit">kg</span></div>
         <div class="stat-bar"><div class="stat-bar-fill" id="weightBar" style="background: var(--purple); width: 0%"></div></div>
@@ -1581,7 +1683,7 @@ body {
         <div class="streak-label" data-i18n="streakLabel">Keep the streak alive!</div>
       </div>
       <div style="text-align: right;">
-        <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--danger);"><span id="burnedToday">0</span></div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; color: var(--danger);"><span id="burnedToday">0</span></div>
         <div style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;" data-i18n="burnedToday">burned today</div>
       </div>
     </div>
@@ -1717,7 +1819,7 @@ body {
       <div style="display: flex; align-items: center; gap: 16px; margin-top: 12px;">
         <div style="font-size: 48px;" id="challengeIcon">💪</div>
         <div style="flex: 1;">
-          <div style="font-family: 'DM Serif Display', serif; font-size: 22px; line-height: 1.2;" id="challengeText">Loading...</div>
+          <div style="font-family: 'Fraunces', serif; font-size: 22px; line-height: 1.2;" id="challengeText">Loading...</div>
         </div>
       </div>
       <button class="btn-primary" style="margin-top: 16px; background: rgba(0,0,0,0.2); color: #fff;" onclick="completeChallenge()" data-i18n="acceptChallenge">Accept Challenge ✓</button>
@@ -2560,7 +2662,7 @@ const bundles = [
     tipsHi: 'हफ्ते में 5 दिन कार्डियो। हर मील ट्रैक करें।'
   },
   {
-    id: 'muscle', icon: '💪', color: '#c4ff3d',
+    id: 'muscle', icon: '💪', color: '#ff7a3d',
     name: 'Muscle Builder', nameHi: 'मसल्स बनाएं',
     duration: 45, level: 'Intermediate', goal: 'Gain 3-5 kg muscle',
     desc: 'Heavy lifting + protein-rich diet for serious mass gain.',
@@ -2582,7 +2684,7 @@ const bundles = [
     tipsHi: 'एब्स किचन में बनते हैं। चीनी पूरी तरह बंद।'
   },
   {
-    id: 'home', icon: '🏠', color: '#4facfe',
+    id: 'home', icon: '🏠', color: '#6ec3d9',
     name: 'Home Workout', nameHi: 'घर पर वर्कआउट',
     duration: 21, level: 'Beginner', goal: 'No equipment needed',
     desc: 'Get fit at home with zero equipment. Bodyweight only.',
@@ -2593,7 +2695,7 @@ const bundles = [
     tipsHi: 'रोज़ करना ज़रूरी है। मेहनत से ज़्यादा निरंतरता।'
   },
   {
-    id: 'office', icon: '💼', color: '#a78bfa',
+    id: 'office', icon: '💼', color: '#e8c27a',
     name: 'Office Worker Fix', nameHi: 'ऑफिस वर्कर फिटनेस',
     duration: 14, level: 'Beginner', goal: 'Reduce back pain',
     desc: 'Quick 20-min workouts for desk workers. Fix posture and energy.',
@@ -2626,7 +2728,7 @@ const bundles = [
     tipsHi: 'हफ्ते में 1 दिन आराम। खूब पानी पिएं।'
   },
   {
-    id: 'bulk', icon: '🦾', color: '#8fb82e',
+    id: 'bulk', icon: '🦾', color: '#e0562a',
     name: 'Skinny to Fit', nameHi: 'पतले से फिट',
     duration: 60, level: 'Beginner', goal: 'Gain 4-6 kg',
     desc: 'For skinny guys/girls who want to gain healthy weight.',
@@ -3091,15 +3193,15 @@ function showExercise(ex) {
     
     <div style="display: flex; gap: 10px; margin-bottom: 20px;">
       <div style="flex: 1; background: var(--bg-elevated); padding: 14px; border-radius: 12px; text-align: center;">
-        <div style="font-family: 'DM Serif Display', serif; font-size: 22px;">${ex.sets}</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px;">${ex.sets}</div>
         <div style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Sets</div>
       </div>
       <div style="flex: 1; background: var(--bg-elevated); padding: 14px; border-radius: 12px; text-align: center;">
-        <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--danger);">${ex.cal}</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; color: var(--danger);">${ex.cal}</div>
         <div style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">kcal</div>
       </div>
       <div style="flex: 1; background: var(--bg-elevated); padding: 14px; border-radius: 12px; text-align: center;">
-        <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--accent);" id="exTimer">0:00</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; color: var(--accent);" id="exTimer">0:00</div>
         <div style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Time</div>
       </div>
     </div>
@@ -3195,7 +3297,7 @@ function saveCustomPlan() {
     return;
   }
   
-  const colors = ['#c4ff3d', '#4facfe', '#a78bfa', '#ec4899', '#ffa502', '#2ed573'];
+  const colors = ['#ff7a3d', '#6ec3d9', '#e8c27a', '#ec4899', '#ffa502', '#2ed573'];
   const icons = ['⭐', '🎯', '🚀', '💎', '🌟', '🔥', '⚡', '💫'];
   
   const newPlan = {
@@ -3251,7 +3353,7 @@ function renderBundles() {
       <div class="bundle-header">
         <div class="bundle-icon" style="background: ${b.color}22; color: ${b.color}">${b.icon}</div>
         <div class="bundle-info">
-          <div class="bundle-name">${esc(name)}${b.isCustom ? ' <span style="font-size:11px; background:var(--accent); color:#0a0e1a; padding:2px 8px; border-radius:100px; vertical-align:middle; font-family:Space Grotesk;">CUSTOM</span>' : ''}</div>
+          <div class="bundle-name">${esc(name)}${b.isCustom ? ' <span style="font-size:11px; background:var(--accent); color:#0b100d; padding:2px 8px; border-radius:100px; vertical-align:middle; font-family:Bricolage Grotesque;">CUSTOM</span>' : ''}</div>
           <div class="bundle-meta">
             <span>📅 ${b.duration} ${currentLang === 'hi' ? 'दिन' : 'days'}</span>
             <span>📊 ${b.level}</span>
@@ -3401,7 +3503,7 @@ function openDayTracker(bundleId) {
     ${allDone ? `
       <div style="background: linear-gradient(135deg, ${b.color}, ${b.color}99); padding: 20px; border-radius: 16px; text-align: center; margin-bottom: 16px;">
         <div style="font-size: 48px; margin-bottom: 8px;">🎉</div>
-        <div style="font-family: 'DM Serif Display', serif; font-size: 22px; color: #fff;">${lang ? 'शानदार!' : 'Amazing!'}</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; color: #fff;">${lang ? 'शानदार!' : 'Amazing!'}</div>
         <div style="color: rgba(255,255,255,0.9); font-size: 13px; margin-top: 4px;">${lang ? 'सभी कार्य पूरे!' : 'All tasks completed!'}</div>
       </div>
       <button class="btn-primary" style="background: ${b.color}; color: #fff;" onclick="completeDayAndAdvance('${bundleId}')">${isLastDay ? (lang ? '🏆 प्रोग्राम पूरा करें' : '🏆 Finish Program') : (lang ? '✓ दिन पूरा करें' : '✓ Complete Day')}</button>
@@ -3454,11 +3556,11 @@ function showProgramComplete(b) {
   document.getElementById('bundleDetail').innerHTML = `
     <div style="text-align: center; padding: 40px 20px;">
       <div style="font-size: 100px; margin-bottom: 20px;">🏆</div>
-      <div style="font-family: 'DM Serif Display', serif; font-size: 32px; margin-bottom: 8px;">${lang ? 'बधाई हो!' : 'Congratulations!'}</div>
+      <div style="font-family: 'Fraunces', serif; font-size: 32px; margin-bottom: 8px;">${lang ? 'बधाई हो!' : 'Congratulations!'}</div>
       <div style="color: var(--text-dim); margin-bottom: 24px; font-size: 15px;">${lang ? 'आपने पूरा किया' : "You've completed"} <br><strong style="color: ${b.color}; font-size: 18px;">${esc(lang ? b.nameHi : b.name)}</strong></div>
       <div style="background: var(--bg-elevated); padding: 20px; border-radius: 16px; margin-bottom: 20px;">
         <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 4px;">${lang ? 'कुल दिन' : 'Total Days'}</div>
-        <div style="font-family: 'DM Serif Display', serif; font-size: 36px; color: ${b.color};">${b.duration}</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 36px; color: ${b.color};">${b.duration}</div>
       </div>
       <button class="btn-primary" style="background: ${b.color}; color: #fff;" onclick="closeModal('bundleModal')">${lang ? 'शानदार!' : 'Awesome!'}</button>
     </div>
@@ -3559,16 +3661,16 @@ function renderWeightChart() {
   svg.innerHTML = `
     <defs>
       <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#c4ff3d" stop-opacity="0.3"/>
-        <stop offset="100%" stop-color="#c4ff3d" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#ff7a3d" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <polyline points="${points}" fill="none" stroke="#c4ff3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="${points}" fill="none" stroke="#ff7a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <polygon points="${points} ${pad + (data.length-1) * (w - 2*pad)/Math.max(1, data.length-1)},${h-pad} ${pad},${h-pad}" fill="url(#grad)"/>
     ${data.map((d, i) => {
       const x = pad + (i * (w - 2*pad) / Math.max(1, data.length - 1));
       const y = h - pad - ((d.weight - min) / range * (h - 2*pad));
-      return `<circle cx="${x}" cy="${y}" r="4" fill="#c4ff3d"/>`;
+      return `<circle cx="${x}" cy="${y}" r="4" fill="#ff7a3d"/>`;
     }).join('')}
   `;
 }
@@ -3826,7 +3928,7 @@ function applyTheme() {
   const btn = document.getElementById('themeBtn');
   if (btn) btn.textContent = th === 'light' ? '🌙' : '☀️';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = th === 'light' ? '#f5f5f0' : '#0a0e1a';
+  if (meta) meta.content = th === 'light' ? '#f4efe6' : '#0b100d';
 }
 
 // Toast
@@ -4036,5 +4138,106 @@ if (state.user) {
   if (sc) history.replaceState(null, '', location.pathname);
 }
 </script>
+<script src="vendor/gsap.min.js"></script>
+<script>
+// GSAP motion layer: entrances, count-ups, nav pill, modals, press feel. Rests under reduced motion.
+(function () {
+  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var CLEAR = 'transform,opacity,visibility';
+  function rise(els, o) {
+    return gsap.fromTo(els, { y: 24, autoAlpha: 0 }, Object.assign({ y: 0, autoAlpha: 1, duration: .8, ease: 'expo.out', stagger: .06, clearProps: CLEAR }, o || {}));
+  }
+  function becameActive(el, cls, fn) {
+    var was = el.classList.contains(cls);
+    new MutationObserver(function () {
+      var now = el.classList.contains(cls);
+      if (now && !was) fn(el);
+      was = now;
+    }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // onboarding
+  gsap.from('.ob-logo', { yPercent: 40, autoAlpha: 0, filter: 'blur(14px)', duration: 1.1, ease: 'expo.out' });
+  gsap.from('.ob-tagline, .ob-progress', { y: 12, autoAlpha: 0, duration: .8, delay: .25, stagger: .1, ease: 'power3.out' });
+  $$('.ob-step').forEach(function (step) {
+    becameActive(step, 'active', function () {
+      var t = [];
+      $$(':scope > *', step).forEach(function (e) { e.classList.contains('ob-options') ? t.push.apply(t, e.children) : t.push(e); });
+      rise(t, { y: 18, duration: .6 });
+    });
+  });
+  var first = $('#step1'); if (first) rise($$(':scope > *', first), { y: 18, delay: .35, duration: .7 });
+
+  // pages
+  $$('.page').forEach(function (p) { becameActive(p, 'active', function () { rise($$(':scope > *', p)); }); });
+
+  // app entrance, nav pill, ambient
+  var app = $('#app'), nav = $('.bottom-nav'), pill = document.createElement('span');
+  pill.className = 'nav-pill'; nav.prepend(pill);
+  function placePill(animate) {
+    var a = $('.nav-item.active', nav); if (!a || !a.offsetWidth) return;
+    var v = { x: a.offsetLeft, y: a.offsetTop, width: a.offsetWidth, height: a.offsetHeight };
+    animate ? gsap.to(pill, Object.assign({ duration: .55, ease: 'expo.out' }, v)) : gsap.set(pill, v);
+  }
+  $$('.nav-item', nav).forEach(function (n) { new MutationObserver(function () { if (n.classList.contains('active')) placePill(true); }).observe(n, { attributes: true, attributeFilter: ['class'] }); });
+  addEventListener('resize', function () { placePill(false); });
+  var ambient = false;
+  function enter() {
+    placePill(false);
+    var tl = gsap.timeline();
+    tl.from('.header', { y: -16, autoAlpha: 0, duration: .7, ease: 'expo.out', clearProps: CLEAR });
+    tl.add(rise($$(':scope > *', $('.page.active'))), '-=.5');
+    tl.from(nav, { y: 80, autoAlpha: 0, duration: .8, ease: 'expo.out', clearProps: 'transform,opacity,visibility' }, '-=.7');
+    if (ambient) return; ambient = true;
+    var hc = $('.hero-card'), orb = document.createElement('span'); orb.className = 'hero-orb'; hc.prepend(orb);
+    gsap.to(orb, { x: -26, y: 22, rotation: 25, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.streak-flame', { scale: 1.14, rotation: -5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 80%' });
+  }
+  becameActive(app, 'visible', enter);
+  if (app.classList.contains('visible')) enter();
+
+  // count-up on numbers JS rewrites
+  ['stepsCount', 'waterCount', 'caloriesCount', 'weightDisplay', 'sleepCount', 'streakDays', 'burnedToday', 'totalCal'].forEach(function (id) {
+    var el = document.getElementById(id); if (!el) return;
+    var shown = el.textContent, tw;
+    function num(s) { return parseFloat(String(s).replace(/,/g, '')); }
+    new MutationObserver(function () {
+      var next = el.textContent;
+      if (next === shown) return;
+      var from = num(shown), to = num(next);
+      if (isNaN(from) || isNaN(to) || !app.classList.contains('visible')) { shown = next; return; }
+      var dec = (next.split('.')[1] || '').length, comma = /,/.test(next), o = { v: from };
+      if (tw) tw.kill();
+      tw = gsap.to(o, { v: to, duration: .9, ease: 'power3.out',
+        onUpdate: function () { var t = o.v.toFixed(dec); if (comma) t = Number(t).toLocaleString(); shown = t; el.textContent = t; },
+        onComplete: function () { shown = next; el.textContent = next; } });
+      shown = el.textContent;
+    }).observe(el, { childList: true, characterData: true });
+  });
+
+  // modals
+  $$('.modal').forEach(function (m) {
+    becameActive(m, 'visible', function () {
+      gsap.fromTo($('.modal-content', m), { yPercent: 14, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .55, ease: 'expo.out', clearProps: CLEAR });
+    });
+  });
+
+  // press feel
+  var PRESS = '.stat-card,.hero-card,.bundle-card,.exercise-card,.ob-option,.nav-item,.icon-btn,.btn-primary,.ob-btn,.workout-cat,.quick-btn,.menu-item,.task-item,.timer-btn,.demo-btn';
+  var held;
+  addEventListener('pointerdown', function (e) { held = e.target.closest && e.target.closest(PRESS); if (held) gsap.to(held, { scale: .96, duration: .15, ease: 'power2.out' }); });
+  function release() { if (!held) return; var h = held; held = null; gsap.to(h, { scale: 1, duration: .7, ease: 'elastic.out(1,.45)', clearProps: 'transform' }); }
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+
+  // desktop side panels
+  if (getComputedStyle($('.side')).display !== 'none') {
+    gsap.from('.side > *:not(ol), .side li', { y: 26, autoAlpha: 0, duration: 1, stagger: .09, ease: 'expo.out', delay: .2, clearProps: CLEAR });
+    gsap.to('.side-ring .fg', { strokeDashoffset: 28, duration: 2.2, ease: 'power3.out', delay: .6 });
+  }
+})();
+</script>
+
 </body>
 </html>
